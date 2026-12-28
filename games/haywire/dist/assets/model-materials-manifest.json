@@ -1,0 +1,306 @@
+{
+  "tileSize": 256,
+  "grid": [
+    3,
+    2
+  ],
+  "localIndexToGameLayer": "11 + index; index 5 reserved",
+  "albedo": "model-albedo.webp",
+  "albedoColorSpace": "sRGB, neutral tint multiplier",
+  "surface": "model-surface.webp",
+  "surfaceColorSpace": "linear data (not RGB color)",
+  "surfaceChannels": {
+    "R": "tangent X:2R−1",
+    "G": "tangent Y:2G−1, positive image row",
+    "B": "ambient occlusion",
+    "A": "perceptual roughness"
+  },
+  "normalZ": "sqrt(max(0,1-dot(xy,xy)))",
+  "metallicRecommendation": "set per material in shader, as there is no metallic channel in RGBA",
+  "sizeBytes": {
+    "model-albedo.webp": 135800,
+    "model-surface.webp": 436478
+  },
+  "sha256": {
+    "model-albedo.webp": "4ed175ab639142106d008fe9aa6828f5b2697763672789b9ab1fbcea46ad8389",
+    "model-surface.webp": "4f2e79a59c914953a7bb66037c1c42340a72c79fbc7d0656a74cb78cfe6e46f9"
+  },
+  "source": "Original deterministic procedural material detail. No third-party art.",
+  "materials": [
+    {
+      "id": "goat-fur",
+      "index": 0,
+      "gameLayer": 11,
+      "xy": [
+        0,
+        0
+      ],
+      "repeatMeters": 0.27,
+      "metallicRecommendation": 0.0,
+      "meanAlbedo": [
+        244.12,
+        243.13,
+        240.12
+      ],
+      "albedoBounds": [
+        228,
+        253
+      ],
+      "meanNormalXY": 0.1306,
+      "maxNormalXY": 0.434,
+      "minAO": 226,
+      "roughnessBounds": [
+        204,
+        250
+      ],
+      "albedoSeams": [
+        {
+          "edgeMAE": 0.0039,
+          "q75NeighborDiff": 1.0924,
+          "transitionPeak": 0.9336,
+          "edgeRatio": 0.0035
+        },
+        {
+          "edgeMAE": 0.0013,
+          "q75NeighborDiff": 2.1439,
+          "transitionPeak": 1.8021,
+          "edgeRatio": 0.0006
+        }
+      ],
+      "surfaceSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 4.6831,
+          "transitionPeak": 3.9219,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 8.0225,
+          "transitionPeak": 6.2412,
+          "edgeRatio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "leather",
+      "index": 1,
+      "gameLayer": 12,
+      "xy": [
+        256,
+        0
+      ],
+      "repeatMeters": 0.16,
+      "metallicRecommendation": 0.0,
+      "meanAlbedo": [
+        241.87,
+        240.87,
+        237.87
+      ],
+      "albedoBounds": [
+        219,
+        253
+      ],
+      "meanNormalXY": 0.1185,
+      "maxNormalXY": 0.4329,
+      "minAO": 224,
+      "roughnessBounds": [
+        144,
+        238
+      ],
+      "albedoSeams": [
+        {
+          "edgeMAE": 0.0039,
+          "q75NeighborDiff": 3.8958,
+          "transitionPeak": 3.5091,
+          "edgeRatio": 0.001
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 3.918,
+          "transitionPeak": 3.0286,
+          "edgeRatio": 0.0
+        }
+      ],
+      "surfaceSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 8.1543,
+          "transitionPeak": 5.0117,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 8.1323,
+          "transitionPeak": 4.6348,
+          "edgeRatio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "brushed-steel",
+      "index": 2,
+      "gameLayer": 13,
+      "xy": [
+        512,
+        0
+      ],
+      "repeatMeters": 0.24,
+      "metallicRecommendation": 0.8,
+      "meanAlbedo": [
+        243.88,
+        244.87,
+        245.85
+      ],
+      "albedoBounds": [
+        232,
+        253
+      ],
+      "meanNormalXY": 0.0684,
+      "maxNormalXY": 0.349,
+      "minAO": 244,
+      "roughnessBounds": [
+        74,
+        164
+      ],
+      "albedoSeams": [
+        {
+          "edgeMAE": 0.0039,
+          "q75NeighborDiff": 2.9141,
+          "transitionPeak": 2.8125,
+          "edgeRatio": 0.0013
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 0.3314,
+          "transitionPeak": 0.3685,
+          "edgeRatio": 0.0
+        }
+      ],
+      "surfaceSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 5.728,
+          "transitionPeak": 4.4346,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 0.9746,
+          "transitionPeak": 0.9922,
+          "edgeRatio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "aged-brass",
+      "index": 3,
+      "gameLayer": 14,
+      "xy": [
+        0,
+        256
+      ],
+      "repeatMeters": 0.2,
+      "metallicRecommendation": 0.72,
+      "meanAlbedo": [
+        245.36,
+        244.36,
+        241.36
+      ],
+      "albedoBounds": [
+        230,
+        253
+      ],
+      "meanNormalXY": 0.0596,
+      "maxNormalXY": 0.2791,
+      "minAO": 244,
+      "roughnessBounds": [
+        72,
+        162
+      ],
+      "albedoSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 2.1621,
+          "transitionPeak": 2.2227,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 0.2454,
+          "transitionPeak": 0.2812,
+          "edgeRatio": 0.0
+        }
+      ],
+      "surfaceSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 4.7534,
+          "transitionPeak": 3.3789,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 0.8262,
+          "transitionPeak": 0.7988,
+          "edgeRatio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "painted-metal",
+      "index": 4,
+      "gameLayer": 15,
+      "xy": [
+        256,
+        256
+      ],
+      "repeatMeters": 0.28,
+      "metallicRecommendation": 0.06,
+      "meanAlbedo": [
+        245.18,
+        244.18,
+        243.18
+      ],
+      "albedoBounds": [
+        232,
+        253
+      ],
+      "meanNormalXY": 0.0719,
+      "maxNormalXY": 0.3177,
+      "minAO": 234,
+      "roughnessBounds": [
+        118,
+        214
+      ],
+      "albedoSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 1.2728,
+          "transitionPeak": 1.082,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 1.2923,
+          "transitionPeak": 1.0508,
+          "edgeRatio": 0.0
+        }
+      ],
+      "surfaceSeams": [
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 4.416,
+          "transitionPeak": 3.9023,
+          "edgeRatio": 0.0
+        },
+        {
+          "edgeMAE": 0.0,
+          "q75NeighborDiff": 3.6353,
+          "transitionPeak": 3.0713,
+          "edgeRatio": 0.0
+        }
+      ]
+    }
+  ]
+}

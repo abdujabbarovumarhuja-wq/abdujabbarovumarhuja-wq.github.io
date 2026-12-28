@@ -1,0 +1,862 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1018"><title>Epoch Labs · AI Tycoon</title><style>
+:root{color-scheme:dark;--bg:#0a1018;--surface:#121c29;--surface2:#172638;--muted:#a5b4c7;--fg:#f1f6fd;--line:#2a3a50;--mint:#87ffcf;--vio:#b4a5ff;--sun:#ffcd80;--red:#ff9c9d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -5%,#273152,transparent 35%),var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}button,input,select{font:inherit}button,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.51}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}h1,h2,h3,p{margin:0}h2{font-size:1.07rem;letter-spacing:-.015em}h3{font-size:.96rem}.muted{color:var(--muted)}.small{font-size:.8rem}.mono,.value{font-family:var(--mono);font-variant-numeric:tabular-nums}main{margin:auto;max-width:1440px;padding:17px clamp(12px,3vw,38px) 48px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.wordmark{display:flex;align-items:center;gap:11px;font-weight:850;font-size:1.05rem;letter-spacing:.075em}.logo{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--mint);color:#123022;font:900 18px var(--mono)}.tools{display:flex;gap:6px;align-items:center}.btn{border:1px solid #415573;border-radius:8px;min-height:42px;padding:7px 11px;background:#1c2a3d;color:var(--fg);font-weight:700;font-size:.89rem}.btn:hover:not(:disabled){background:#2a3c55}.btn.primary{background:var(--mint);border-color:var(--mint);color:#09261c}.btn.primary:hover:not(:disabled){background:#b7ffe4}.btn.wide{width:100%}.live{color:var(--mint);text-align:right;font:700 .74rem var(--mono);white-space:nowrap}.live.paused{color:var(--sun)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #415170;border-radius:17px;min-height:177px;padding:17px 21px;background:radial-gradient(ellipse at 80% 56%,#394166 0%,transparent 67%),#111a28;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:11px}.eyebrow{color:var(--mint);font:730 .72rem var(--mono);letter-spacing:.09em;text-transform:uppercase}.hero h1{font-size:clamp(1.65rem,4vw,3.3rem);line-height:1.04;letter-spacing:-.05em;margin:6px 0}.hero p{max-width:53ch;font-size:.88rem;color:#c6d5eb}.rigs{display:flex;gap:7px;align-items:end;justify-content:center;min-height:109px;padding:10px 0 3px;background:linear-gradient(transparent 84%,#819cc333 84%,transparent 85%);overflow:hidden}.rack{pointer-events:none;display:grid;align-content:end;gap:5px;min-width:30px;max-width:48px;flex:1;border:1px solid #849fc568;border-radius:5px;background:linear-gradient(125deg,#243955,#0e1827);padding:8px 6px;box-shadow:6px 7px #080f19,0 0 22px #90b1ed1b;transform:skewY(-7deg)}.rack i{height:6px;border-radius:2px;background:linear-gradient(90deg,#679db87d 70%,var(--mint) 72%,var(--mint) 83%,#253d51 84%);box-shadow:0 0 10px #87ffcf33}.rack i:nth-child(3n){background:linear-gradient(90deg,#8558ad9c 70%,var(--vio) 72%,var(--vio) 83%,#253d51 84%)}.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:11px 0}.roadmap span{border-radius:7px;background:#162233;color:var(--muted);font-size:.78rem;padding:6px 8px}.roadmap .here{color:var(--mint);background:#183429;box-shadow:inset 0 0 0 1px #87ffcf68}.roadmap .past{color:var(--vio)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}.stat small{font-size:.75rem;color:var(--muted)}.value{display:block;font-size:clamp(1rem,2.5vw,1.68rem);font-weight:820;line-height:1.15;letter-spacing:-.06em}.grid{display:grid;grid-template-columns:minmax(245px,.83fr) minmax(320px,1.3fr) minmax(244px,.92fr);gap:12px;align-items:start}.stack{display:grid;gap:11px;min-width:0}.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;display:grid;gap:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.badge{font:700 .75rem var(--mono);color:var(--mint);border-radius:5px;background:#87ffcf15;padding:4px 6px}.tools #eventJump{border-color:#cf995e;color:var(--sun)}.badge.warn{color:var(--sun);background:#ffcf8020}.meter{height:11px;border-radius:4px;background:#29394d;overflow:hidden}.meter i{height:100%;display:block;min-width:0;background:var(--mint);transition:width .22s}.meter.violet i{background:var(--vio)}.gpu-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.81rem}.mint{color:var(--mint)}.vio{color:var(--vio)}.risk,.neg{color:var(--red)}.slide{display:block;width:100%;margin:0;height:32px;accent-color:var(--vio)}.params{display:grid;grid-template-columns:1fr 1fr;gap:7px}.params label{min-width:0;font-size:.77rem;color:var(--muted)}select{display:block;width:100%;max-width:100%;min-height:42px;background:#152438;color:var(--fg);border:1px solid #3e516a;border-radius:7px;font-size:.88rem;padding:5px}.steps{margin:0;padding:0;list-style:none;display:grid;gap:5px}.steps li{padding:7px 8px;border:1px solid #384663;border-radius:7px;color:#d4dded;font-size:.86rem}.steps .done{color:var(--mint);border-color:#87ffcf44}.graph{width:100%;height:94px;display:block}.marketLines{display:grid;grid-template-columns:1fr 1fr;gap:8px}.marketLines article{padding:7px 8px;background:#0d1623;border:1px solid #324156;border-radius:7px}.marketLines b{font:800 1.04rem var(--mono)}.leaders{display:grid;gap:4px}.leader{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;padding:5px 7px;border-radius:6px;background:#182438;font-size:.86rem}.leader.our{background:#1d3a35;color:var(--mint)}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{min-height:38px;padding:5px 8px;font-size:.78rem}.tabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}.shop{display:grid;gap:7px}.shop-item{background:#0d1623;padding:8px;border:1px solid #35455c;border-radius:8px}.shop-item .btn{margin-top:6px;width:100%}.shop-title{font-size:.9rem;color:#f1f6fd}.log{list-style:none;padding:0;margin:0;display:grid;gap:5px;max-height:195px;overflow:auto}.log li{padding:5px 0;border-bottom:1px solid #2b3c54;line-height:1.32;font-size:.8rem;color:#c4d3e5}.log time{color:var(--vio);font:600 .7rem var(--mono);margin-right:7px}.incident{border-color:#9e744d;background:linear-gradient(140deg,#31261f,#192536)}.incident .eyebrow{color:var(--sun)}.incidentActions{display:grid;gap:5px}.incidentActions .btn{text-align:left}.footer{margin-top:14px;color:var(--muted);font-size:.78rem;text-align:center}dialog{color:var(--fg);border:1px solid #6686a7;border-radius:14px;background:#142238;width:min(510px,calc(100% - 28px));max-height:87svh;padding:22px}dialog::backdrop{background:#070d18dc}dialog p{margin:12px 0}.dialogBtns{display:grid;gap:6px}[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(200px,.85fr) minmax(300px,1.2fr)}.stack.right{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main{padding-top:11px}.grid{display:flex;flex-direction:column}.grid>.stack{display:contents}.grid .card{width:100%}.incident{order:-4}.training{order:-3}.ops{order:-2}.milestones{order:-1}.top{flex-wrap:wrap}.top .tools{flex:1;justify-content:flex-end}.live{display:inline-block}.hero{padding:13px;min-height:128px;grid-template-columns:minmax(0,3fr) minmax(74px,1fr)}.rigs{gap:4px;min-height:75px}.rack{min-width:12px;padding:4px 2px;gap:3px}.rack i{height:4px}.roadmap span{font-size:.68rem;padding:5px;overflow-wrap:anywhere}.stats{gap:4px}.stat{padding:6px 4px}.stat small{font-size:.60rem}.value{font-size:.93rem}.params{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header class="top"><div class="wordmark"><span class="logo" aria-hidden="true">∑</span>EPOCH LABS</div><div class="tools"><span class="live" id="live"></span><button class="btn" id="eventJump" hidden>Дилемма</button><button class="btn" id="pause"></button><button class="btn" id="reset">Заново</button></div></header>
+<section class="hero"><div><div class="eyebrow" id="era"></div><h1 id="eraTitle"></h1><p id="eraDesc"></p></div><div class="rigs" id="rigs" aria-hidden="true"></div></section>
+<div id="roadmap" class="roadmap"></div><div class="stats" id="stats"></div><p id="riskWarning" class="badge warn" aria-live="off" hidden></p>
+<div class="grid">
+<div class="stack">
+<section class="card ops"><div class="row"><h2>Распределение GPU</h2><span class="badge" id="capacity"></span></div><label class="muted small" for="split">Доля мощности на обучение</label><input id="split" class="slide" type="range" min="0" max="100" step="1"><div class="gpu-legend"><b id="trainer" class="vio"></b><b id="server" class="mint"></b></div><div class="muted small" id="pressure"></div><div class="params"><label for="subprice">Тариф подписки<select id="subprice" aria-label="Тариф подписки"></select></label><label for="apiprice">Тариф API<select id="apiprice" aria-label="Тариф API"></select></label></div></section>
+<section class="card milestones"><h2>Ближайшая цель</h2><ul class="steps" id="steps"></ul><div class="meter" aria-hidden="true"><i id="eraProgress"></i></div><div id="stageActions"></div></section>
+</div>
+<div class="stack">
+<section id="incident" class="card incident" tabindex="-1" hidden><div class="eyebrow">Событие рынка</div><h2 id="eventTitle"></h2><p class="muted small" id="eventBody"></p><div class="incidentActions" id="eventActions"></div></section>
+<section class="card training"><div class="row"><h2>Цех моделей</h2><span class="badge" id="prod"></span></div><h3 id="modelTitle"></h3><select aria-label="Проект модели" id="modelSelect"></select><div class="meter violet" id="researchMeter" role="progressbar" aria-label="Прогресс обучения" aria-valuemin="0" aria-valuemax="100"><i id="trainBar"></i></div><p class="muted small" id="trainingStatus"></p><div class="row" id="trainingActions"></div></section>
+<section class="card"><div class="row"><h2>Выручка</h2><span class="badge" id="profit"></span></div><div class="marketLines"><article><div class="small muted">Подписки</div><b id="subIncome"></b><div class="small muted" id="subServed"></div></article><article><div class="small muted">API · токены</div><b id="apiIncome"></b><div class="small muted" id="apiServed"></div></article></div><svg class="graph" id="graph" viewBox="0 0 320 95" role="img" aria-label="График кассы и выручки" preserveAspectRatio="none"></svg><p class="muted small" id="costs"></p></section>
+<section class="card"><div class="row"><h2>Гонка моделей</h2><span class="badge">БЕНЧМАРК</span></div><div class="leaders" id="leaders"></div></section>
+</div>
+<div class="stack right"><section class="card" id="shopCard"><h2>Магазин улучшений</h2><div class="tabs" id="tabs"></div><div class="shop" id="shop"></div></section><section class="card"><h2>Журнал компании</h2><ul class="log" id="log" aria-label="Новости компании"></ul></section></div>
+</div><p class="footer">Игровая симуляция. Деньги, данные и токены виртуальные.</p>
+</main><dialog id="dialog"><div id="dialogContent"></div></dialog>
+<script>
+(function(root){
+'use strict';
+const deck=[
+ [1,'surplus','Аукцион чипов','Соседняя лаборатория распродаёт архив экспериментов.', ['Взять размеченный набор','−$2 200 · +1,4 TB лицензированных данных',{money:-2200,licensed:1.4}],['Обменять свои заметки','+0,5 TB синтетики · +2 хайпа',{synthetic:.5,hype:2}]],
+ [1,'grant','Открытый демодень','Университет предлагает небольшой грант за публичный показ сырой модели.', ['Показать демо','+$4 500 · +5 хайпа · +4 риска',{money:4500,hype:5,risk:4}],['Показать только результаты','+$1 800 · +2 хайпа · −2 риска',{money:1800,hype:2,risk:-2}]],
+ [1,'fan','Горячая стойка','Вентилятор загудел как ракета, а чек за аренду уже пришёл.', ['Купить фильтры','−$1 400 · −5 риска',{money:-1400,risk:-5}],['Получить скидку за простой','+$1 100 · +4 риска · −1 хайпа',{money:1100,risk:4,hype:-1}]],
+ [1,'corpus','Бесплатный корпус','Набор текстов большой, но происхождение части материалов неясно.', ['Импортировать всё','+2 TB веб-данных · +6 риска',{web:2,risk:6}],['Отобрать разрешённое','+0,6 TB лицензированных данных · −1 риска',{licensed:.6,risk:-1}]],
+ [1,'maker','Локальная выставка','Посетители готовы помочь с тестами, если студия покажет свои наработки.', ['Открыть тестовую версию','+7 хайпа · +4 риска',{hype:7,risk:4}],['Раздать задания тестировщикам','+1 TB синтетики · +1 хайпа',{synthetic:1,hype:1}]],
+ [2,'viral','Ролик завирусился','Подписчики хотят полный доступ к сервису уже сегодня.', ['Открыть доступ','+14 хайпа · +7 риска',{hype:14,risk:7}],['Собрать список ожидания','+5 хайпа · −2 риска',{hype:5,risk:-2}]],
+ [2,'books','Спор о книгах','Редакция нашла свой каталог в тренировочных данных. Команда просит решение.', ['Купить разрешение','−$6 500 · +3 TB лицензированных данных · −7 риска',{money:-6500,licensed:3,risk:-7}],['Убрать спорный корпус','до −2 TB веб-данных · −5 риска',{web:-2,risk:-5}]],
+ [2,'prepay','Предоплата за пилот','Клиент заплатит сразу, если получит доступ без расширенных проверок.', ['Взять быстрый пилот','+$9 000 · +8 риска',{money:9000,risk:8}],['Запустить ограниченный тест','+$2 600 · +4 хайпа · −1 риска',{money:2600,hype:4,risk:-1}]],
+ [2,'campus','Студенческий тариф','Университет приглашает студию к себе, но просит скидку на первый запуск.', ['Принять скидку','−$2 800 · +10 хайпа · +0,6 TB синтетики',{money:-2800,hype:10,synthetic:.6}],['Не менять условия','+$2 000 · −1 хайпа',{money:2000,hype:-1}]],
+ [2,'rival-price','Конкурент обрушил цены','Дешёвый API вышел в топ. Партнёры спрашивают, чем вы отличаетесь.', ['Оплатить публичные тесты','−$4 600 · +9 хайпа',{money:-4600,hype:9}],['Продать доступ агентству','+$3 400 · −4 хайпа',{money:3400,hype:-4}]],
+ [2,'morning','Регрессия в ответах','У новой версии растёт число уверенных ошибок. Скриншоты уже в соцсетях.', ['Возместить клиентам','−$3 200 · −8 риска · +2 хайпа',{money:-3200,risk:-8,hype:2}],['Ограничить релиз','−4 хайпа · −4 риска',{hype:-4,risk:-4}]],
+ [3,'creative','Данные для изображений','Два поставщика предлагают разные способы запустить зрение.', ['Лицензия фотостока','−$13 500 · +8 TB чистых данных · −4 риска',{money:-13500,licensed:8,risk:-4}],['Сгенерировать задачи','−$4 000 · +4 TB синтетики · +2 риска',{money:-4000,synthetic:4,risk:2}]],
+ [3,'redteam','Внешний аудит','Инженеры нашли уязвимость в демо. Полный отчёт можно заказать или выпустить исправление самим.', ['Оплатить аудит','−$10 500 · −15 риска · +6 хайпа',{money:-10500,risk:-15,hype:6}],['Исправить узкий дефект','−$2 500 · −6 риска',{money:-2500,risk:-6}]],
+ [3,'talent','Уход исследователя','Конкурент дал оффер автору вашей лучшей модели.', ['Финансировать её проект','−$12 500 · +6 TB синтетики · +5 хайпа',{money:-12500,synthetic:6,hype:5}],['Опубликовать её результаты','+7 хайпа · −2 риска',{hype:7,risk:-2}]],
+ [3,'weights','Открыть веса?','Сообщество просит опубликовать лёгкую версию модели, инвестор хочет эксклюзив.', ['Выпустить лёгкую версию','+15 хайпа · +3 риска',{hype:15,risk:3}],['Закрытый корпоративный билд','+$16 000 · −6 хайпа',{money:16000,hype:-6}]],
+ [3,'demo','Бенчмарк в прямом эфире','На сцену зовут несколько лабораторий. Можно рискнуть с экспериментом.', ['Включить прототип','+13 хайпа · +9 риска',{hype:13,risk:9}],['Показать стабильную модель','+4 хайпа · −2 риска',{hype:4,risk:-2}]],
+ [3,'supply','Дефицит ускорителей','Поставщик готов отменить часть софт-лицензий в обмен на купон.', ['Взять купон','+$17 000 · до −4 TB лицензированных данных',{money:17000,licensed:-4}],['Сохранить контракты','−$4 500 · −5 риска',{money:-4500,risk:-5}]],
+ [4,'commission','Политики требуют отчёт','Регулятор готов принять независимую экспертизу или ограниченный запуск.', ['Оплатить экспертизу','−$26 000 · −19 риска · +6 хайпа',{money:-26000,risk:-19,hype:6}],['Сократить масштаб демонстрации','−9 хайпа · −8 риска',{hype:-9,risk:-8}]],
+ [4,'deadline','Соперник назначил презентацию','Конкурент показал дату запуска. Совет предлагает быстро собрать встречное демо.', ['Показать AGI раньше','+18 хайпа · +13 риска',{hype:18,risk:13}],['Закрыть лабораторные тесты','−$10 500 · −10 риска',{money:-10500,risk:-10}]],
+ [4,'safety-hold','Сигнал безопасности','Эксперимент показал нестабильное поведение. Некоторые инвесторы требуют ускориться.', ['Приостановить демонстрации','−8 хайпа · −18 риска',{hype:-8,risk:-18}],['Оставить закрытый доступ','+$13 000 · +9 риска',{money:13000,risk:9}]],
+ [4,'compute-collective','Коалиция лабораторий','Три исследовательских центра готовы обменяться учебными материалами.', ['Вступить в коалицию','−$13 500 · +12 TB лицензированных данных · +7 хайпа',{money:-13500,licensed:12,hype:7}],['Спонсировать открытый тест','−$7 000 · +4 хайпа · −7 риска',{money:-7000,hype:4,risk:-7}]],
+];
+root.EpochEvents=deck.map(([stage,id,title,text,...choices])=>({id,stage,title,text,options:choices.map(([label,detail,effect],i)=>({id:i?'b':'a',label,detail,effect}))}));
+})(globalThis);
+
+</script>
+<script>
+
+/* Epoch Labs: a deterministic, local management game.
+   All data, releases, AI, businesses and currency are simulated.
+   No DOM, network calls, side effects, credentials or real models. */
+(() => {
+'use strict';
+const V=1, MAX_TIME=18_000, MAX_MONEY=50_000_000_000, MAX_DATA=2_500, RISK_LIMIT=88, REGULATOR_SECONDS=22;
+const TIERS=Object.freeze({cheap:.78,standard:1,premium:1.34});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), round=(x,k=2)=>+x.toFixed(k);
+const own=(o,k)=>Object.hasOwn(o,k);
+const sku=(id,category,name,description,price,stage,max,extra={})=>({id,category,name,description,price,stage,max,...extra});
+const SHOP=[
+ sku('gpu','hardware','Пара GPU','+40 TFLOPS. Небольшие постоянные расходы.',12500,1,7,{compute:40, upkeep:13}),
+ sku('cloud','hardware','Аренда облака','+85 TFLOPS сразу; высокая ставка аренды.',17000,2,4,{compute:85,upkeep:135}),
+ sku('rack','hardware','Серверная стойка','+275 TFLOPS. Выгоднее облака на масштабе.',120000,3,4,{compute:275,upkeep:190}),
+ sku('facility','hardware','Мега-кластер','+1 250 TFLOPS. Обязателен для Epoch.',655000,4,1,{compute:1250,upkeep:620}),
+ sku('power','hardware','Собственная электростанция','−48% затрат на железо и электричество. Обязательна для Epoch.',280000,4,1,{upkeep:63}),
+ sku('research','team','Исследователь','+18% к скорости обучения. Зарплата $30/с.',23500,2,5,{speed:.18,upkeep:30}),
+ sku('architect','team','Архитектор моделей','+29% к скорости и +2 к качеству. Зарплата $78/с.',88000,3,3,{speed:.29,upkeep:78}),
+ sku('license','data','Лицензированный корпус','+2 TB качественных данных. Не повышает риск.',9600,1,99,{data:'licensed',amount:2}),
+ sku('web','data','Веб-коллекция','+3,5 TB сырых данных. +7 к риску и возможные споры о правах.',5500,2,24,{data:'web',amount:3.5,risk:7}),
+ sku('synthetic','data','Синтетический корпус','+7 TB данных, быстрее масштабирует корпус.',32000,3,18,{data:'synthetic',amount:7,risk:1}),
+ sku('moderation','safety','Модерация продукта','Медленно снижает риск и смягчает риск перегрузки.',29500,2,1,{upkeep:28}),
+ sku('lab','safety','Лаборатория Safety','Ускоряет снижение риска и снижает стоимость аудита. Нужна перед финалом.',85000,3,2,{upkeep:105})
+];
+const MODELS=[
+ {id:'spark',name:'Spark · 1B',description:'Текстовое автодополнение. Первый шаг к работающему продукту.',stage:1,price:1500,work:3200,data:.9,compute:60,base:24,span:13,load:1,risk:9},
+ {id:'orbit',name:'Orbit · 8B',description:'Помощник с контекстом. Дороже обслуживать, легче привлечь клиентов.',stage:2,price:14000,work:30500,data:4.5,compute:120,base:41,span:17,load:1.25,risk:13},
+ {id:'prism',name:'Prism · 40B',description:'Мультимодальная модель для текста, кода и изображений.',stage:3,price:82000,work:188000,data:14,compute:460,base:66,span:18,load:1.7,risk:17},
+ {id:'epoch',name:'Epoch · AGI',description:'Финальный проект. Понадобятся кластер, электростанция, Safety и аудит.',stage:4,price:250000,work:1160000,data:40,compute:1650,base:89,span:10,load:2.3,risk:26},
+];
+const FUND=[
+ {id:'seed',name:'Seed',description:'Стартовые деньги на оборудование и данные. Один раунд.',stage:1,price:0,amount:42000,minHype:0,maxRisk:70},
+ {id:'series-a',name:'Series A',description:'Деньги на рост API и команды. Доступен после первых 20 тыс. клиентов.',stage:2,price:0,amount:215000,minHype:10,minUsers:20000,maxRisk:65},
+ {id:'series-b',name:'Series B',description:'Раунд масштабирования. Требует работающего продукта и репутации.',stage:3,price:0,amount:520000,minHype:23,minUsers:100000,maxRisk:59},
+];
+const MILESTONES=[
+ {id:'garage',name:'Гараж',description:'Обучи Spark и выпусти текстовую модель.',goal:'Выпустить Spark · 1B'},
+ {id:'product',name:'Продукт',description:'Выпусти Orbit, настрой API и подписки, выйди на самоокупаемость.',goal:'Orbit, 100 000 клиентов и 15 секунд в плюсе'},
+ {id:'race',name:'Гонка моделей',description:'Улучши качество данных, выпусти Prism, обойди конкурентов.',goal:'Выпустить Prism и обойти двух конкурентов'},
+ {id:'final',name:'Проект AGI',description:'Построй инфраструктуру, обучи Epoch и проведи Safety-аудит.',goal:'Готовая безопасная AGI и решение о её судьбе'},
+];
+const CHOICES=[
+ {id:'open',name:'Открыть миру',description:'Открытый релиз с независимым надзором.'},
+ {id:'sale',name:'Продать проект',description:'Передать лаборатории, которая профинансирует безопасное развитие.'},
+ {id:'hold',name:'Остановить релиз',description:'Сохранить знания и закрыть публичный доступ, пока риски не станут понятны.'},
+];
+const RIVALS=[
+ {id:'meridian',name:'Meridian AI',base:48,max:85,rate:.041},
+ {id:'atlas',name:'Atlas Compute',base:41,max:77,rate:.035},
+ {id:'lumen',name:'Lumen Lab',base:33,max:71,rate:.031},
+];
+const FALLBACK=[
+ {id:'shortage',stage:2,title:'Дефицит GPU',text:'Производитель поднял цены. Подождать или зафиксировать поставку?',options:[
+  {id:'wait',label:'Подождать',detail:'Без затрат, −2 хайпа.',effect:{hype:-2}},
+  {id:'reserve',label:'Закрепить цену',detail:'−$12 000, +5 хайпа.',effect:{money:-12000,hype:5}},
+ ]},
+ {id:'rights',stage:2,title:'Спор о правах на данные',text:'Нужно ответить правообладателям: от качества ответа зависит доверие.',options:[
+  {id:'license',label:'Оплатить лицензию',detail:'−$18 000, +3 TB лицензированных данных, −7 риска.',effect:{money:-18000,licensed:3,risk:-7}},
+  {id:'remove',label:'Убрать спорную часть',detail:'До −3 TB веб-данных, −4 риска.',effect:{web:-3,risk:-4}},
+  {id:'wait',label:'Оспорить запрос',detail:'+10 риска, −5 хайпа.',effect:{risk:10,hype:-5}},
+ ]},
+ {id:'demo',stage:2,title:'Первый обзор',text:'Популярный независимый обозреватель попросил доступ к бета-версии.',options:[
+  {id:'demo',label:'Показать демо',detail:'−$4 000, +7 хайпа.',effect:{money:-4000,hype:7}},
+  {id:'skip',label:'Не торопиться',detail:'−4 риска.',effect:{risk:-4}},
+ ]},
+ {id:'engineer',stage:2,title:'Конкуренты переманивают инженеров',text:'Команде предлагают уйти в соседнюю лабораторию. Что делаем?',options:[
+  {id:'keep',label:'Удержать',detail:'−$16 000, +4 хайпа.',effect:{money:-16000,hype:4}},
+  {id:'reject',label:'Отпустить',detail:'−5 хайпа, +4 риска.',effect:{hype:-5,risk:4}},
+ ]},
+ {id:'opener',stage:3,title:'Открытая модель соперника',text:'Вышел сильный открытый конкурент, рынок требует ответа.',options:[
+  {id:'price',label:'Снизить цену API',detail:'Цена API на 15% ниже, +8 хайпа.',effect:{price:-.15,hype:8}},
+  {id:'ship',label:'Ускорить публичное демо',detail:'+12 хайпа, +13 риска.',effect:{hype:12,risk:13}},
+  {id:'wait',label:'Выбрать стабильность',detail:'−4 хайпа, −4 риска.',effect:{hype:-4,risk:-4}},
+ ]},
+ {id:'auditvisit',stage:3,title:'Проверка регулятора',text:'Независимые аудиторы хотят проверить тесты безопасности.',options:[
+  {id:'invite',label:'Показать проверку',detail:'−$18 000, −15 риска, +7 хайпа.',effect:{money:-18000,risk:-15,hype:7}},
+  {id:'delay',label:'Попросить отсрочку',detail:'−5 хайпа, +9 риска.',effect:{hype:-5,risk:9}},
+ ]},
+ {id:'powergrid',stage:3,title:'Скачок стоимости энергии',text:'Сетевой тариф изменится. Удачный договор поможет удержать издержки.',options:[
+  {id:'lock',label:'Заключить договор',detail:'−$25 000, −12% тарифа на энергию.',effect:{money:-25000,energy:-.12}},
+  {id:'float',label:'Остаться на рынке',detail:'+10% тарифа на энергию.',effect:{energy:.10}},
+ ]},
+ {id:'synthtest',stage:3,title:'Надёжный генератор данных',text:'Небольшая лаборатория предложила обмен искусственными наборами.',options:[
+  {id:'exchange',label:'Принять обмен',detail:'−$20 000, +9 TB синтетики.',effect:{money:-20000,synthetic:9}},
+  {id:'refuse',label:'Сохранить бюджет',detail:'Без изменений.',effect:{}},
+ ]},
+];
+const table=a=>Object.fromEntries(a.map(e=>[e.id,e]));
+const UP=table(SHOP), MODEL=table(MODELS), FIN=table(FUND);
+const deepFreeze=a=>{if(a&&typeof a==='object'&&!Object.isFrozen(a)){for(const x of Object.values(a))deepFreeze(x);Object.freeze(a);}return a;};
+const catalog=deepFreeze({shop:SHOP,models:MODELS,funding:FUND,stages:MILESTONES,finalChoices:CHOICES,prices:TIERS});
+function deck(){
+ const extra=Array.isArray(globalThis.EpochEvents)?globalThis.EpochEvents.filter(d=>d&&typeof d.id==='string'&&Number.isInteger(d.stage)&&Array.isArray(d.options)&&d.options.length>=2):[];
+ return extra.length?extra:FALLBACK;
+}
+function nextRng(s){
+ let n=s.seed>>>0;
+ n^=n<<13;n^=n>>>17;n^=n<<5;
+ s.seed=n>>>0;
+ return s.seed/4294967296;
+}
+function normSeed(seed){return (Number(seed)>>>0)||420691;}
+function newGame(mode='normal',seed=Date.now()){
+ mode=['relaxed','normal','hard'].includes(mode)?mode:'normal';
+ const start=mode==='relaxed'?74000:mode==='hard'?36500:49000;
+ return {
+  v:V,seed:normSeed(seed),mode,t:0,carry:0,stage:1,status:'playing',ending:null,
+  money:start,hype:4,risk:3,split:66,data:{licensed:1.2,web:0,synthetic:0},
+  inventory:Object.fromEntries(SHOP.map(x=>[x.id,0])),
+  model:null,training:null,ready:null,
+  products:{api:false,chat:false},prices:{api:'standard',chat:'standard'},customers:{api:0,chat:0},
+  event:null,nextEvent:136,eventHistory:[],
+  funded:[], history:[{t:0,money:start,users:0,revenue:0}],
+  log:[{t:0,text:'Гараж открыт. Две видеокарты готовы к первой тренировке.',type:'info'}],
+  rivalScores:RIVALS.map(r=>r.base),
+  energy:1,price:1,prestige:0,
+  auditAt:0,collectAt:0,marketAt:0,
+  profitTime:0,regulationTime:0,lowCashTime:0,driftTime:0,version:0,
+ };
+}
+function copy(s){
+ return {...s,data:{...s.data}, inventory:{...s.inventory},customers:{...s.customers},products:{...s.products},prices:{...s.prices},
+ model:s.model?{...s.model}:null,training:s.training?{...s.training}:null,ready:s.ready?{...s.ready}:null,event:s.event?{...s.event}:null,
+ eventHistory:[...s.eventHistory],funded:[...s.funded],history:s.history.slice(),log:s.log.slice(), rivalScores:s.rivalScores.slice()};
+}
+function annotate(s,list,text,type='info'){
+ const e={t:s.t,text,type};
+ list.push(e);s.log.unshift(e);
+ if(s.log.length>75)s.log.length=75;
+}
+const num=(s,id)=>s.inventory[id]||0;
+function totalData(s){
+ return s.data.licensed+s.data.web+s.data.synthetic;
+}
+function effectiveData(s){
+ return s.data.licensed*1.07+s.data.web*.65+s.data.synthetic*.87;
+}
+function capacity(s){
+ return 80+SHOP.reduce((x,o)=>x+num(s,o.id)*(o.compute||0),0);
+}
+function costs(s){
+ return 37+SHOP.reduce((sum,x)=>sum+(x.upkeep||0)*num(s,x.id)*(x.category==='hardware'&&x.id!=='power'?(num(s,'power')?.52:1)*s.energy:1),0);
+}
+function economy(s){
+ const compute=capacity(s), trainCompute=compute*s.split/100,serveCompute=compute-trainCompute;
+ const activeApi=s.products.api?s.customers.api:0,activeChat=s.products.chat?s.customers.chat:0;
+ const users=Math.round(activeApi+activeChat);
+ const load=s.model?MODEL[s.model.id].load:1, demand=activeApi*.75+activeChat*1.16;
+ const throughput=serveCompute*1770/load;
+ const reliability=demand>2?clamp(throughput/demand,0,1):(serveCompute>0||!s.model?1:0);
+ const apiPrice=(TIERS[s.prices.api]||1)*s.price,chatPrice=TIERS[s.prices.chat]||1;
+ const revenueRate=s.mode==='relaxed'?1.1:s.mode==='hard'?.93:1;
+ const apiRevenue=activeApi*.0094*reliability*apiPrice*revenueRate;
+ const chatRevenue=activeChat*.0078*reliability*chatPrice*revenueRate;
+ const burn=costs(s)+(Math.min(serveCompute,demand*load/1770)*.105*s.energy)+(s.training?trainCompute*1.19*s.energy*(num(s,'power')?.52:1):0);
+ const revenue=apiRevenue+chatRevenue;
+ const trainRate=(s.mode==='relaxed'?1.19:s.mode==='hard'?.87:1)
+  *trainCompute*(1+(num(s,'research')*.18)+(num(s,'architect')*.29))*(1+Math.min(.16,s.prestige*.002));
+ return {compute,trainCompute,serveCompute,users,throughput,reliability,apiRevenue,chatRevenue,revenue,burn,net:revenue-burn,trainRate,apiPrice,chatPrice};
+}
+function leaderboard(s){
+ const self={id:'you',name:'Epoch Labs',score:s.model?s.model.quality:0,player:true};
+ return [self,...RIVALS.map((r,i)=>({id:r.id,name:r.name,score:s.rivalScores[i],player:false}))]
+  .sort((a,b)=>b.score-a.score||Number(a.player)-Number(b.player));
+}
+function price(s,x){
+ if(x.category==='data')return x.price;
+ const n=num(s,x.id);
+ const factor=x.id==='cloud'?1.2:x.category==='hardware'?1.22:1.16;
+ return Math.round(x.price*Math.pow(factor,n)/50)*50;
+}
+function estimate(s,m){
+ const d=effectiveData(s), ratio=Math.max(0,d/m.data-1);
+ const diversity=[s.data.licensed,s.data.web,s.data.synthetic].filter(v=>v>1).length;
+ const clean=totalData(s)>0?s.data.licensed/totalData(s):0;
+ return Math.round(clamp(m.base+2.4+Math.log(1+ratio)*m.span*.73+clean*2.9+diversity*.95+num(s,'architect')*1.7,m.base,m.base+m.span));
+}
+const good=(price=0)=>({available:true,price,reason:''});
+const bad=(reason,price=0)=>({available:false,price,reason});
+const paid=(s,p)=>s.money>=p;
+const inMoney=(s,p)=>paid(s,p)?good(p):bad('Не хватает денег.',p);
+const idle=s=>s.status==='playing'&&!s.event;
+const gate=(s,stage)=>s.stage>=stage;
+function blockState(s){
+ if(s.status!=='playing')return 'Партия завершена.';
+ if(s.event)return 'Сначала выбери ответ на событие.';
+ return '';
+}
+function canShop(s,x){
+ const p=price(s,x);
+ if(!gate(s,x.stage))return bad('Доступно с этапа '+x.stage+'.',p);
+ if(num(s,x.id)>=x.max)return bad('Лимит достигнут.',p);
+ return inMoney(s,p);
+}
+function canTrain(s,m){
+ const p=m.price;
+ if(!gate(s,m.stage))return bad('Доступно с этапа '+m.stage+'.',p);
+ if(s.training||s.ready)return bad('Сначала закончи или выпусти текущую модель.',p);
+ if(s.model&&MODEL[s.model.id].stage>m.stage)return bad('Есть модель нового поколения.',p);
+ if(effectiveData(s)+1e-7<m.data)return bad('Нужно '+String(m.data).replace('.',',')+' TB полезных данных.',p);
+ if(capacity(s)<m.compute)return bad('Нужно '+m.compute+' TFLOPS.',p);
+ if(s.split<1)return bad('Выдели хотя бы 1% мощности на обучение.',p);
+ if(m.id==='epoch'&&(!num(s,'lab')||!num(s,'facility')||!num(s,'power')))return bad('Нужны мега-кластер, электростанция и лаборатория Safety.',p);
+ return inMoney(s,p);
+}
+function canFund(s,x,m){
+ if(s.funded.includes(x.id))return bad('Раунд уже закрыт.');
+ if(!gate(s,x.stage))return bad('Доступно с этапа '+x.stage+'.');
+ if((x.minUsers||0)>m.users)return bad('Нужно '+(x.minUsers/1000)+' тыс. клиентов.');
+ if(s.hype<x.minHype)return bad('Репутация должна быть не ниже '+x.minHype+'.');
+ if(s.risk>x.maxRisk)return bad('Слишком высокий риск для инвесторов.');
+ return good();
+}
+function canCollect(s){
+ return s.collectAt>s.t?bad('Следующий сбор через '+(s.collectAt-s.t)+' с.',350):inMoney(s,350);
+}
+const auditCost=s=>num(s,'lab')?5900:9800;
+function canAudit(s){
+ const p=auditCost(s);
+ // A new finished model should never require waiting for a prior global audit.
+ if(s.t<s.auditAt&&(!s.ready||s.ready.safe))return bad('Следующий аудит через '+(s.auditAt-s.t)+' с.',p);
+ if(!s.model&&!s.ready)return bad('Сначала закончи обучение.',p);
+ if(s.risk<=.5&&(!s.ready||s.ready.safe))return bad('Риск уже минимален.',p);
+ return inMoney(s,p);
+}
+const marketCost=s=>s.stage<3?8900:21000;
+function canMarket(s){
+ const p=marketCost(s);
+ if(!s.model)return bad('Сначала выпусти модель.',p);
+ if(s.marketAt>s.t)return bad('Следующая кампания через '+(s.marketAt-s.t)+' с.',p);
+ return inMoney(s,p);
+}
+function canRelease(s){
+ if(!s.ready)return bad('Нет готовой модели.');
+ if(s.ready.id==='epoch')return bad('Для AGI проведи аудит и выбери финал.');
+ return good();
+}
+function canFinish(s){
+ if(s.stage!==4||s.ready?.id!=='epoch')return bad('Сначала закончи обучение Epoch.');
+ if(!s.ready.safe)return bad('Проведи аудит AGI.');
+ if(s.risk>35)return bad('Снизь риск до 35 или ниже.');
+ return good();
+}
+function shownOptions(s){
+ const d=s.event?deck().find(d=>d.id===s.event.id):null;
+ if(!d)return null;
+ return {id:d.id,title:d.title,text:d.text,options:d.options.map(o=>{
+  const p=Math.max(0,-(Number(o.effect?.money)||0));
+  const m=inMoney(s,p);
+  return {...o,available:m.available,reason:m.reason,price:p};
+ })};
+}
+
+function goals(s,m,rank){
+ const check=(title,done,detail='')=>({title,done,detail});
+ if(s.stage===1)return [
+  check('Собрать 0,9 TB для Spark',effectiveData(s)>=MODEL.spark.data,round(effectiveData(s),1)+' TB'),
+  check('Обучить Spark · 1B',s.ready?.id==='spark'||s.model?.id==='spark'),
+  check('Выпустить первую модель',!!s.model),
+ ];
+ if(s.stage===2)return [
+  check('Выпустить Orbit · 8B',s.model?.id==='orbit'),
+  check('100 000 клиентов',m.users>=100000,Math.min(100000,m.users).toLocaleString('ru-RU')),
+  check('15 секунд прибыли при 100 000 клиентов',s.profitTime>=15,Math.min(15,s.profitTime)+' / 15 с'),
+ ];
+ if(s.stage===3)return [
+  check('Выпустить Prism · 40B',s.model?.id==='prism'),
+  check('Обойти две лаборатории',rank<=2,rank+'-е место'),
+ ];
+ return [
+  check('Мега-кластер, электростанция, Safety',!!(num(s,'facility')&&num(s,'power')&&num(s,'lab'))),
+  check('Обучить Epoch · AGI',s.ready?.id==='epoch'||s.model?.id==='epoch'),
+  check('Провести аудит и снизить риск до 35',!!((s.ready?.safe||s.model?.id==='epoch'&&s.model.safe)&&s.risk<=35)),
+  check('Принять финальное решение',s.status==='won'),
+ ];
+}
+function view(s){
+ const m=economy(s),leader=leaderboard(s),you=leader.findIndex(r=>r.player);
+ const locked=blockState(s);
+ const lock=x=>locked?{...x,available:false,reason:locked}:x;
+ const stage=MILESTONES[s.stage-1];
+ const ratio=s.status==='won'?1:
+  s.stage===1?s.ready?.id==='spark'?.9:s.training?.id==='spark'?.12+.72*s.training.progress/s.training.required:effectiveData(s)>=MODEL.spark.data?.12:0:
+  s.stage===2?Math.min(1,m.users/100000)*.63+Math.min(1,s.profitTime/15)*.15+(s.model?.id==='orbit'?.22:0):
+  s.stage===3?s.model?.id==='prism'?Math.min(1,(4-(you+1))/2):s.training?.id==='prism'?.16+.33*s.training.progress/s.training.required:.16:
+  s.ready?.id==='epoch'&&s.ready.safe&&s.risk<=35?.96:s.ready?.id==='epoch'?.91:s.training?.id==='epoch'?.40+.48*s.training.progress/s.training.required:num(s,'facility')?.37:.11;
+ const faster=MODELS.find(a=>a.id===s.training?.id);
+ return {
+  ...m, regulatorSecondsLeft:s.status==='playing'&&s.risk>=RISK_LIMIT?Math.max(0,REGULATOR_SECONDS-s.regulationTime):null, dataTB:totalData(s), effectiveData:effectiveData(s),
+  benchmark:s.model?.quality||0, leaderboard:leader,raceRank:you+1, goal:{...stage,checks:goals(s,m,you+1),progress:clamp(Number.isFinite(ratio)?ratio:0,0,1)},
+  shop:SHOP.map(x=>({...x,count:num(s,x.id),...lock(canShop(s,x))})),
+  models:MODELS.map(x=>({...x,quality:estimate(s,x),...lock(canTrain(s,x))})),
+  funding:FUND.map(x=>({...x,grant:Math.round(x.amount*(you===0?1.21:1)),used:s.funded.includes(x.id),...lock(canFund(s,x,m))})),
+  event:shownOptions(s), 
+  finalChoices:CHOICES.map(x=>({...x,...lock(canFinish(s))})),
+  actions:{collect:lock(canCollect(s)),audit:lock(canAudit(s)),marketing:lock(canMarket(s)),release:lock(canRelease(s)),finish:lock(canFinish(s))},
+  progress:s.training?clamp(s.training.progress/s.training.required,0,1):s.ready?1:0,
+  eta:s.training&&m.trainRate>0?Math.max(0,(s.training.required-s.training.progress)/m.trainRate):null,
+  mode:s.mode, trainingName:faster?.name||s.ready?.name||null, won:s.status==='won', lost:s.status==='lost',
+ };
+}
+function clampMetrics(s){
+ s.money=clamp(s.money,0,MAX_MONEY);
+ s.hype=clamp(s.hype,0,100);s.risk=clamp(s.risk,0,100);
+ for(const k of ['licensed','web','synthetic'])s.data[k]=clamp(s.data[k],0,MAX_DATA);
+}
+function progress(s,event){
+ if(s.status!=='playing')return;
+ const m=economy(s);
+ let target=s.stage;
+ if(s.stage===1&&s.model)target=2;
+ if(s.stage===2&&s.model?.id==='orbit'&&m.users>=100000&&s.profitTime>=15)target=3;
+ if(s.stage===3&&s.model?.id==='prism'&&leaderboard(s).findIndex(r=>r.player)<=1)target=4;
+ if(target!==s.stage){
+  s.stage=target;
+  s.hype+=4;
+  if(target===2)s.nextEvent=Math.max(s.nextEvent,s.t+32);
+  annotate(s,event,'Новый этап: '+MILESTONES[target-1].name+'. '+MILESTONES[target-1].description,'milestone');
+ }
+}
+function lose(s,reason,event){
+ s.status='lost';s.ending=reason;s.event=null;
+ const messages={bankruptcy:'Банкротство: больше нечем платить за работу лаборатории.',regulator:'Регулятор остановил проект: риск слишком долго оставался критическим.',time_limit:'Достигнут лимит времени сессии. Баланс не был причиной остановки.'};
+ annotate(s,event,messages[reason],'loss');
+}
+function drawEvent(s,event){
+ const cards=deck().filter(x=>x.stage<=s.stage);
+ if(!cards.length){s.nextEvent=s.t+45;return;}
+ const affordable=cards.filter(c=>c.options.some(o=>paid(s,Math.max(0,-(Number(o.effect?.money)||0)))));
+ if(!affordable.length){s.nextEvent=s.t+50;return;}
+ let pool=affordable.filter(c=>!s.eventHistory.includes(c.id));
+ if(!pool.length){s.eventHistory=[];pool=affordable;}
+ let weight=pool;
+ if(s.data.web>1&&s.risk>38){
+  weight=pool.concat(pool.filter(c=>/right|legal|copy|license/i.test(c.id)));
+ }
+ const d=weight[Math.floor(nextRng(s)*weight.length)];
+ s.event={id:d.id};
+ s.eventHistory.push(d.id);
+ if(s.eventHistory.length>100)s.eventHistory.shift();
+ annotate(s,event,'Дилемма: '+d.title+'.','event');
+}
+function market(s,m){
+ const current=s.model;
+ if(!current)return;
+ const early=s.stage===2?1:s.stage===3?1.35:2.2;
+ const base=((current.quality/28)**1.25)*105000*early*(.71+s.hype*.021)*(current.safe?1.13:1);
+ const position=leaderboard(s).findIndex(r=>r.player);
+ const competitive=position===0?1.33:position===1?1.16:1;
+ const usable=s.products.api||s.products.chat;
+ const capacityPower=clamp(m.reliability,0,1);
+ const cap=Math.max(0,m.throughput*.96);
+ const d={api:s.products.api?Math.min(base*.52/Math.pow(m.apiPrice,1.20),cap*.66):0,chat:s.products.chat?Math.min(base*.55/Math.pow(m.chatPrice,.82),cap*.56):0};
+ for(const n of ['api','chat']){
+  const target=usable?d[n]*competitive*Math.pow(capacityPower,1.16):0;
+  const pop=s.customers[n];
+  const decay=pop>target?(capacityPower<.8?.061:.031):.025+(s.hype/100)*.006;
+  s.customers[n]=clamp(pop+(target-pop)*decay,0,50_000_000);
+ }
+}
+function step(s,e){
+ s.t++;
+ let m=economy(s);
+ market(s,m);
+ m=economy(s);
+ const realNet=m.net;
+ s.money=clamp(s.money+realNet,0,MAX_MONEY);
+ if(realNet>0&&m.users>=100000)s.profitTime=Math.min(99,s.profitTime+1);
+ else s.profitTime=0;
+ if(s.money<=1&&realNet<=0)s.lowCashTime++;else s.lowCashTime=0;
+ if(s.stage>=2){
+  if(m.reliability<.70&&m.users>1500){
+   s.hype-=.095*(1-m.reliability);
+   s.risk+=(1-m.reliability)*(num(s,'moderation')?.031:.054);
+  }else if(s.t%14===0&&m.users>1000&&leaderboard(s)[0].player)s.hype+=.19;
+  s.hype-=s.stage===2?.008:.015;
+  s.risk-=.009+.012*num(s,'moderation')+.039*num(s,'lab');
+ }else{s.risk-=.008;}
+ if(s.model&&!s.model.safe&&s.model.quality>38)s.risk+=(s.model.quality/100)*.016;
+ if(s.training){
+  const t=s.training, spec=MODEL[t.id], inc=Math.min(t.required-t.progress,m.trainRate);
+  t.progress=clamp(t.progress+inc,0,t.required);
+  if(t.id==='epoch')s.risk+=spec.risk*inc/t.required*.68;
+  else if(s.data.web>0)s.risk+=spec.risk*inc/t.required*(s.data.web/totalData(s))*.26;
+  if(t.progress>=t.required-.001){
+   s.version++;
+   s.ready={id:t.id,name:spec.name,quality:t.quality,safe:false,version:s.version,releasedAt:null};
+   s.training=null;
+   annotate(s,e,spec.name+' обучена. Оценка качества: '+t.quality+' / 100. Можно провести аудит.', 'trained');
+  }
+ }
+ for(let i=0;i<RIVALS.length;i++){
+  const r=RIVALS[i];
+  if(s.t%30===0)s.rivalScores[i]=round(clamp(s.rivalScores[i]+r.rate*30,r.base,r.max),1);
+ }
+ if(s.risk>=RISK_LIMIT)s.regulationTime++;else s.regulationTime=Math.max(0,s.regulationTime-2);
+ if(s.regulationTime>=REGULATOR_SECONDS)lose(s,'regulator',e);
+ else if(s.lowCashTime>=16)lose(s,'bankruptcy',e);
+ else if(s.t>=MAX_TIME)lose(s,'time_limit',e);
+ else{progress(s,e);if(s.stage>=2&&s.t>=s.nextEvent&&!s.event)drawEvent(s,e);}
+ clampMetrics(s);
+ if(s.t%6===0){
+  s.history.push({t:s.t,money:round(s.money,0),users:m.users,revenue:round(m.revenue,0),net:round(m.net,0)});
+  if(s.history.length>120)s.history.shift();
+ }
+ if(s.t%48===0&&m.reliability<.74&&m.users>2000)annotate(s,e,'Перегрузка: обслуживается '+Math.round(m.reliability*100)+'% нагрузки. Перенеси мощности с обучения на продукт.','warn');
+ if(s.t%48===0&&s.risk>=70)annotate(s,e,'Высокий риск: аудит и Safety могут предотвратить закрытие.','warn');
+}
+const out=(state,events=[],ok=true,reason='')=>({state,events,ok,reason});
+function tick(s,seconds=1){
+ if(!s||s.v!==V)return out(s,[],false,'Неизвестное состояние.');
+ if(s.status!=='playing')return out(s);
+ if(s.event)return out(s);
+ if(!Number.isFinite(seconds)||seconds<0)return out(s,[],false,'Некорректное время.');
+ if(!seconds)return out(s);
+ const a=copy(s), e=[];
+ const amount=clamp(seconds,0,MAX_TIME)+a.carry;
+ const whole=Math.floor(amount+1e-10);
+ a.carry=clamp(round(amount-whole,8),0,.99999999);
+ for(let j=0;j<whole&&idle(a);j++)step(a,e);
+ if(!idle(a))a.carry=0;
+ return out(a,e);
+}
+function eventEffect(s,o){
+ const f=o.effect||{};
+ const value=k=>typeof f[k]==='number'&&Number.isFinite(f[k])?f[k]:0;
+ s.money+=value('money');s.hype+=value('hype');s.risk+=value('risk');
+ for(const k of ['licensed','web','synthetic'])s.data[k]+=value(k);
+ s.energy=clamp(s.energy+value('energy'),.56,2.25);
+ s.price=clamp(s.price+value('price'),.50,1.50);
+ s.prestige=clamp(s.prestige+value('prestige'),0,100);
+}
+function act(s,action,payload={}){
+ if(!s||s.v!==V)return out(s,[],false,'Неизвестное состояние.');
+ const deny=(msg)=>out(s,[],false,msg);
+ if(s.status!=='playing')return deny('Партия завершена.');
+ if(s.event&&action!=='resolve')return deny('Сначала выбери ответ на событие.');
+ const a=copy(s),e=[];
+ const p=payload&&typeof payload==='object'?payload:{id:payload,value:payload};
+ const id=p.id;
+ let cond;
+ switch(action){
+  case 'split':{
+   const v=typeof payload==='number'?payload:p.value;
+   if(!Number.isFinite(v))return deny('Некорректное значение.');
+   a.split=clamp(Math.round(v),0,100);break;
+  }
+  case 'buy':{
+   if(typeof id!=='string'||!own(UP,id))return deny('Улучшение не найдено.');
+   const x=UP[id];cond=canShop(a,x);
+   if(!cond.available)return deny(cond.reason);
+   a.inventory[x.id]++;a.money-=cond.price;
+   if(x.data)a.data[x.data]+=x.amount;
+   a.risk+=x.risk||0;
+   annotate(a,e,'Куплено: '+x.name+'.','purchase');break;
+  }
+  case 'collect':{
+   cond=canCollect(a);if(!cond.available)return deny(cond.reason);
+   a.money-=cond.price;a.data.licensed+=.38;a.collectAt=a.t+11;
+   annotate(a,e,'Собрано 0,38 TB из открытых разрешённых корпусов.','data');break;
+  }
+  case 'train':{
+   const k=id||MODELS[Math.min(a.stage-1,3)].id;
+   if(typeof k!=='string'||!own(MODEL,k))return deny('Модель не найдена.');
+   const m=MODEL[k];cond=canTrain(a,m);if(!cond.available)return deny(cond.reason);
+   a.money-=cond.price;a.training={id:k,progress:0,required:m.work,quality:estimate(a,m),startedAt:a.t};
+   annotate(a,e,'Обучение запущено: '+m.name+'.','train');break;
+  }
+  case 'release':{
+   cond=canRelease(a);if(!cond.available)return deny(cond.reason);
+   const m=a.ready,old=a.model,spec=MODEL[m.id];
+   if(old&&old.quality>m.quality&&old.id===m.id&&!p.confirm)return deny('Новая версия слабее. Сначала накопи качественные данные и повтори.');
+   a.ready=null;a.model={...m,releasedAt:a.t};
+   const qualityBonus=!old?11:clamp(4+(m.quality-old.quality)*.53,1,18);
+   a.hype+=qualityBonus+(m.safe?6:0);
+   a.risk+=(m.safe?spec.risk*.19:spec.risk)+(a.data.web>0?Math.min(6,a.data.web/4):0);
+   annotate(a,e,'Релиз '+m.name+': качество '+m.quality+'/100, '+(m.safe?'аудит пройден.':'без аудита; риск увеличился.'),'release');
+   if(!old)annotate(a,e,'Доступна монетизация: включи API или подписки и выдели мощности на обслуживание.','info');
+   break;
+  }
+  case 'dismiss':{
+   if(!a.training&&!a.ready)return deny('Нет модели для отмены.');
+   a.training=null;a.ready=null;
+   annotate(a,e,'Эксперимент отменён, затраты не возвращаются.','warn');break;
+  }
+  case 'audit':{
+   cond=canAudit(a);if(!cond.available)return deny(cond.reason);
+   a.money-=cond.price;const reduction=9+num(a,'lab')*7+num(a,'moderation')*1.5;
+   a.risk-=reduction;
+   if(a.ready)a.ready.safe=true;
+   else if(a.model)a.model.safe=true;
+   a.auditAt=a.t+(num(a,'lab')?14:24);
+   annotate(a,e,'Аудит пройден'+(a.ready?': '+a.ready.name+', качество '+a.ready.quality+'/100':'')+'. Риск снижен на '+reduction+' п.','safety');
+   break;
+  }
+  case 'marketing':{
+   cond=canMarket(a);if(!cond.available)return deny(cond.reason);
+   a.money-=cond.price;a.hype+=a.stage<3?9:12;a.marketAt=a.t+40;
+   annotate(a,e,'PR-кампания запущена: интерес к продукту вырос.','marketing');break;
+  }
+  case 'product':{
+   if(!a.model||a.stage<2)return deny('Сначала выпусти первую модель.');
+   if(id!=='api'&&id!=='chat')return deny('Канал не найден.');
+   a.products[id]=typeof p.enabled==='boolean'?p.enabled:!a.products[id];
+   const label=id==='api'?'API':'Подписки';
+   annotate(a,e,label+': '+(a.products[id]?'канал включён.':'канал отключён.'),'market');break;
+  }
+  case 'price':{
+   if(!a.model||a.stage<2)return deny('Сначала выпусти первую модель.');
+   if(id!=='api'&&id!=='chat')return deny('Канал не найден.');
+   if(typeof p.value!=='string'||!own(TIERS,p.value))return deny('Тариф не найден.');
+   a.prices[id]=p.value;
+   annotate(a,e,(id==='api'?'API':'Подписки')+': тариф изменён.','market');break;
+  }
+  case 'fund':{
+   if(typeof id!=='string'||!own(FIN,id))return deny('Раунд не найден.');
+   const m=economy(a),x=FIN[id];cond=canFund(a,x,m);
+   if(!cond.available)return deny(cond.reason);
+   const grant=Math.round(x.amount*(leaderboard(a)[0].player?1.21:1));
+   a.funded.push(id);a.money+=grant;a.hype+=id==='seed'?2:4;
+   annotate(a,e,'Раунд '+x.name+' закрыт: +$'+grant.toLocaleString('ru-RU')+'.','fund');break;
+  }
+  case 'resolve':{
+   const d=shownOptions(a),o=d?.options.find(o=>o.id===id);
+   if(!o)return deny('Вариант события не найден.');
+   if(!o.available)return deny(o.reason);
+   eventEffect(a,o);
+   a.event=null;a.nextEvent=a.t+120+Math.floor(nextRng(a)*51);
+   annotate(a,e,d.title+' → '+o.label+'. '+(o.detail||''),'choice');break;
+  }
+  case 'finish':{
+   if(!CHOICES.some(c=>c.id===id))return deny('Выбери один из трёх финалов.');
+   cond=canFinish(a);if(!cond.available)return deny(cond.reason);
+   a.model={...a.ready,releasedAt:id==='open'?a.t:null};a.ready=null;
+   a.status='won';a.ending=id;a.event=null;a.training=null;
+   const ending=id==='open'?'Модель открыта миру под независимым надзором.':
+    id==='sale'?'Лаборатория передана партнёрам с обязательствами по безопасности.':
+    'Публичный релиз остановлен. AGI оставлена в изолированной исследовательской среде.';
+   annotate(a,e,'Миссия выполнена. '+ending,'win');break;
+  }
+  default:return deny('Неизвестное действие.');
+ }
+ clampMetrics(a);progress(a,e);
+ return out(a,e);
+}
+function serialize(s){return JSON.stringify(s);}
+function deserialize(raw){
+ try{
+  if(typeof raw!=='string'||raw.length>350_000)return null;
+  const q=JSON.parse(raw);
+  if(!q||q.v!==V||!['normal','relaxed','hard'].includes(q.mode)||!['playing','won','lost'].includes(q.status))return null;
+  if(!Number.isInteger(q.stage)||q.stage<1||q.stage>4||!Number.isInteger(q.t)||q.t<0||q.t>MAX_TIME)return null;
+  const s=newGame(q.mode,q.seed);
+  const scalar=(k,min,max,integer=false)=>{
+   const x=q[k];
+   if(typeof x!=='number'||!Number.isFinite(x)||x<min||x>max||integer&&!Number.isInteger(x))throw Error(k);
+   s[k]=x;
+  };
+  for(const [k,min,max,integer] of [
+   ['t',0,MAX_TIME,1],['carry',0,1,0],['stage',1,4,1],['money',0,MAX_MONEY,0],['hype',0,100,0],['risk',0,100,0],['split',0,100,1],
+   ['energy',.56,2.25,0],['price',.5,1.5,0],['prestige',0,100,0],['nextEvent',0,MAX_TIME+200,1],['auditAt',0,MAX_TIME+200,1],
+   ['collectAt',0,MAX_TIME+200,1],['marketAt',0,MAX_TIME+200,1],['profitTime',0,99,1],['regulationTime',0,25,1],
+   ['lowCashTime',0,20,1],['driftTime',0,MAX_TIME,1],['version',0,5000,1]])scalar(k,min,max,integer);
+  s.status=q.status;
+  s.ending=s.status==='lost'&&q.ending==='bankruptcy'&&s.t===MAX_TIME&&s.lowCashTime<16?'time_limit':q.ending;
+  if((s.status==='playing'&&s.ending!==null)||(s.status==='won'&&!CHOICES.some(x=>x.id===s.ending))||(s.status==='lost'&&!['bankruptcy','regulator','time_limit'].includes(s.ending)))return null;
+  for(const k of ['licensed','web','synthetic']){
+   const x=q.data?.[k];
+   if(!Number.isFinite(x)||x<0||x>MAX_DATA)return null;
+   s.data[k]=x;
+  }
+  for(const x of SHOP){
+   const n=q.inventory?.[x.id];
+   if(!Number.isInteger(n)||n<0||n>x.max)return null;
+   s.inventory[x.id]=n;
+  }
+  for(const k of ['api','chat']){
+   const n=q.customers?.[k],p=q.products?.[k];
+   if(!Number.isFinite(n)||n<0||n>50_000_000||typeof p!=='boolean')return null;
+   s.customers[k]=n;s.products[k]=p;
+   if(q.prices!=null){const v=q.prices[k];if(typeof v!=='string'||!own(TIERS,v))return null;s.prices[k]=v;}
+  }
+  const basic=o=>o&&typeof o==='object'&&typeof o.id==='string'&&own(MODEL,o.id)&&Number.isInteger(o.quality)&&o.quality>=MODEL[o.id].base&&o.quality<=99;
+  for(const k of ['model','ready']){
+   const o=q[k];
+   if(o===null)continue;
+   if(!basic(o)||typeof o.safe!=='boolean'||!Number.isInteger(o.version)||o.version<1||o.version>s.version)return null;
+   s[k]={id:o.id,name:MODEL[o.id].name,quality:o.quality,safe:o.safe,version:o.version,releasedAt:Number.isInteger(o.releasedAt)&&o.releasedAt>=0&&o.releasedAt<=s.t?o.releasedAt:null};
+  }
+  if(q.training!==null){
+   const o=q.training;
+   if(!basic(o)||o.required!==MODEL[o.id].work||!Number.isFinite(o.progress)||o.progress<0||o.progress>o.required||!Number.isInteger(o.startedAt)||o.startedAt<0||o.startedAt>s.t)return null;
+   s.training={id:o.id,progress:o.progress,required:o.required,quality:o.quality,startedAt:o.startedAt};
+  }
+  if(s.training&&s.ready)return null;
+  s.funded=Array.isArray(q.funded)?[...new Set(q.funded.filter(x=>typeof x==='string'&&own(FIN,x)))]:[];
+  const cards=deck();
+  s.eventHistory=Array.isArray(q.eventHistory)?q.eventHistory.filter(id=>typeof id==='string'&&cards.some(x=>x.id===id)).slice(-100):[];
+  if(s.status==='playing'&&q.event!==null&&cards.some(x=>x.id===q.event?.id))s.event={id:q.event.id};
+  const nums=q.rivalScores;
+  if(!Array.isArray(nums)||nums.length!==RIVALS.length||nums.some((x,i)=>!Number.isFinite(x)||x<RIVALS[i].base||x>RIVALS[i].max))return null;
+  s.rivalScores=nums.slice();
+  if(Array.isArray(q.log))s.log=q.log.filter(x=>x&&Number.isInteger(x.t)&&x.t>=0&&x.t<=s.t&&typeof x.text==='string'&&typeof x.type==='string').slice(0,75).map(x=>({t:x.t,text:x.text.slice(0,500),type:x.type.slice(0,30)}));
+  if(Array.isArray(q.history))s.history=q.history.filter(x=>x&&Number.isInteger(x.t)&&x.t>=0&&x.t<=s.t&&['money','users','revenue'].every(k=>Number.isFinite(x[k])&&x[k]>=0)).slice(-120).map(x=>({t:x.t,money:clamp(x.money,0,MAX_MONEY),users:clamp(x.users,0,1e8),revenue:clamp(x.revenue,0,1e7),...(Number.isFinite(x.net)?{net:clamp(x.net,-1e7,1e7)}:{})}));
+  return s;
+ }catch(_){return null;}
+}
+globalThis.EpochEngine=Object.freeze({newGame,tick,act,view,serialize,deserialize,catalog});
+})();
+
+
+</script><script>
+(() => {
+'use strict';
+const E=EpochEngine,$=id=>document.getElementById(id),KEY='epoch-labs-v1';
+const Num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}),Dec=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}),n=x=>Num.format(Number(x)||0),d=x=>Dec.format(Number(x)||0);
+const money=x=>((Number(x)||0)<0?'−':'')+'$'+n(Math.abs(x||0)),rate=x=>((Number(x)||0)<0?'−':'')+'$'+d(Math.abs(x||0))+'/с';
+const eras=[
+ ['Гараж','Из двух GPU в первую модель','Собери данные и обучи Spark. Пока модели нет, электричество уже стоит денег.'],
+ ['Продукт','Продай первый токен','Открой подписки и API. Если отдать все мощности новой модели, текущие клиенты уйдут.'],
+ ['Мультимодальность','Выйди в лидеры рынка','Обучай Prism, расширяй команду и сравнивай бенчмарк с тремя лабораториями.'],
+ ['AGI','Реши, что делать с AGI','Построй большой кластер, обучи Epoch и снизь риск перед финальным решением.'],
+];
+const groups={hardware:'Железо',team:'Команда',data:'Данные',safety:'Защита',funding:'Инвестиции'};
+const txt=(id,v)=>{let e=$(id);v=String(v??'');if(e.textContent!==v)e.textContent=v;};
+const select=(id,v)=>{const e=$(id);if(e.value!==String(v))e.value=String(v);};
+const node=(tag,text='',className='')=>{let e=document.createElement(tag);if(text!=='')e.textContent=String(text);if(className)e.className=className;return e;};
+const time=t=>[Math.floor(t/60),Math.floor(t%60)].map(v=>String(v).padStart(2,'0')).join(':');
+const why={
+ funds:'Не хватает денег.',money:'Не хватает денег.',stage:'Откроется в следующей эпохе.',locked:'Пока недоступно.',
+ busy:'Уже идёт обучение.',disabled:'Пока недоступно.',limit:'Достигнут лимит.',data:'Не хватает данных.',risk:'Слишком высокий риск.',cooldown:'Нужно немного подождать.',
+};
+function reason(x){return why[x]||x||'';}
+let s;
+try{s=E.deserialize(localStorage.getItem(KEY));}catch{}
+const fresh=!s;
+if(!s)s=E.newGame();
+let paused=fresh,group='hardware',last=performance.now(),pending=0,lastSave=s.t||0,lastError='',endShown=false,chosen='',lastStage=0;
+const btn=(text,action,payload={},opts={})=>{const b=node('button',text,'btn'+(opts.main?' primary':'')+(opts.wide?' wide':''));b.type='button';b.disabled=!!opts.disabled;if(opts.tip)b.title=opts.tip;b.addEventListener('click',()=>handle(action,payload));return b;};
+const sigs=new Map();
+function region(id,signature,fn){const key=JSON.stringify(signature);if(sigs.get(id)===key)return;sigs.set(id,key);$(id).replaceChildren(...fn());}
+function save(){try{localStorage.setItem(KEY,E.serialize(s));}catch{}lastSave=s.t;}
+function dialog(heading,body,buttons){
+ const p=node('p',body,'muted'), h=node('h2',heading), div=node('div','','dialogBtns');
+ for(const [label,click,primary] of buttons){const b=node('button',label,'btn'+(primary?' primary':''));b.onclick=click;div.append(b);}
+ $('dialogContent').replaceChildren(h,p,div);if(!$('dialog').open)$('dialog').showModal();
+}
+function handle(a,p){
+ const old=s,z=E.act(s,a,p);
+ if(z.ok!==false&&z.state){s=z.state;lastError='';save();}
+ else lastError=reason(z.reason)||'Это действие пока недоступно.';
+ render();if(s.status!==old.status)presentEnd();
+}
+const actionReady=(x)=>!x||x.available!==false;
+const getData=v=>v.dataTB??Object.values(s.data||{}).reduce((a,b)=>a+b,0);
+const costLabel=x=>typeof x.price==='number'&&x.price!==0?' · '+money(Math.abs(x.price)):'';
+function showUpgrades(items){
+ return items.map(x=>{
+  const box=node('article','','shop-item');
+  const qty=s.inventory?.[x.id]||0,bought=qty?' · ×'+n(qty):'';
+  const desc=[x.description,actionReady(x)?'':reason(x.reason)].filter(Boolean).join(' ');
+  box.append(node('h3',x.name+bought,'shop-title'),node('p',desc,'small muted'));
+  box.append(btn((group==='funding'?'Привлечь '+money(x.grant):'Купить')+costLabel(x),group==='funding'?'fund':'buy',{id:x.id},{disabled:!running()||!actionReady(x),tip:reason(x.reason)}));
+  return box;
+ });
+}
+function running(){return s.status==='playing';}
+function updateOptions(v){
+ const controls=[['subprice','chat'],['apiprice','api']];
+ for(const [field,id] of controls){
+  const el=$(field),enabled=!!s.products?.[id];
+  if(!el.options.length){for(const [val,label] of [['off','Выключено'],['cheap','Доступ · 0,78×'],['standard','Стандарт · 1×'],['premium','Премиум · 1,34×']]){const option=node('option',label);option.value=val;el.append(option);}}
+  select(field,enabled?(s.prices?.[id]||'standard'):'off');el.disabled=!s.model||!running()||!!v.event;
+  el.onchange=()=>{const value=el.value;if(value==='off'){handle('product',{id,enabled:false});return;}handle('price',{id,value});if(!s.products?.[id])handle('product',{id,enabled:true});};
+ }
+}
+function updateEvent(v){
+ const e=v.event;
+ $('incident').hidden=!e;$('eventJump').hidden=!e;
+ if(!e)return;
+ txt('eventTitle',e.title);txt('eventBody',e.text);
+ region('eventActions',[e.id,...e.options.map(o=>[o.id,o.available,reason(o.reason),(Number(o.effect?.money)||0)+s.money>=0])],()=>e.options.map(o=>btn(o.label+(o.detail?' · '+o.detail:''),'resolve',{id:o.id},{disabled:o.available===false||((Number(o.effect?.money)||0)+s.money<0),tip:reason(o.reason)})));
+}
+function formatGoals(v){
+ const raw=Array.isArray(v.goal)?v.goal:(v.goal?.checks||v.goal?.items||v.goal?.requirements||[v.goal]);
+ return raw.filter(Boolean).map(x=>typeof x==='string'?{title:x}:x);
+}
+function objectStat(id,value){
+ const span=$('stats').querySelector('[data-stat="'+id+'"]');if(span&&span.textContent!==value)span.textContent=value;
+}
+function graph(v){
+ const hist=(s.history||[]).slice(-75);if(hist.length<2){$('graph').innerHTML='<path d="M4 22H316 M4 48H316 M4 74H316" stroke="#314055" stroke-dasharray="3 4"/>';return;}
+ const points=(key)=>{
+  const vals=hist.map(x=>Number(x[key])||0),lo=Math.min(...vals),hi=Math.max(...vals);
+  return vals.map((z,i)=>[4+312*i/(vals.length-1),hi===lo?81:85-(z-lo)*72/(hi-lo)].map(x=>x.toFixed(1)).join(',')).join(' ');
+ };
+ const paths='<path d="M4 22H316 M4 48H316 M4 74H316" stroke="#314055" stroke-dasharray="3 4"/><polyline points="'+points('money')+'" stroke="#87ffcf" stroke-width="2" fill="none"/><polyline points="'+points('revenue')+'" stroke="#b4a5ff" stroke-width="1.5" fill="none"/>';
+ if($('graph').innerHTML!==paths)$('graph').innerHTML=paths;
+}
+function shortcut(text,tab){const b=node('button',text,'btn');b.type='button';b.onclick=()=>{group=tab;render();$('shopCard').scrollIntoView({block:'start'});$('tabs').querySelector('[aria-pressed=true]')?.focus();};return b;}
+function cancelCandidate(){const b=node('button','Отменить эксперимент','btn');b.type='button';b.onclick=()=>dialog('Отменить эксперимент?','Результаты и затраты на это обучение не вернутся.',[['Отменить эксперимент',()=>{$('dialog').close();handle('dismiss');}],['Продолжить работу',()=>$('dialog').close(),true]]);return b;}
+function render(){
+ const v=E.view(s),r=running(),idx=Math.max(0,Math.min(3,s.stage-1)),[era,title,desc]=eras[idx];
+ txt('era','Эпоха '+s.stage+' / 4 · '+era);txt('eraTitle',title);txt('eraDesc',desc);txt('live',(r?(v.event?'● СОБЫТИЕ':paused?'● ПАУЗА':'● LIVE'):'● ФИНАЛ')+' '+time(s.t||0));$('live').classList.toggle('paused',paused||!!v.event);txt('pause',paused?'Продолжить':'Пауза');$('pause').disabled=!r;
+ region('roadmap',s.stage,()=>eras.map((x,i)=>node('span',(i+1)+' · '+(i===2?'Модальности':x[0]),i===idx?'here':i<idx?'past':'')));
+ const hw=s.inventory||{}; const installed=Math.min(8,2+2*(hw.gpu||0)+(hw.cloud||0)+(hw.rack||0)+4*(hw.facility||0));
+ region('rigs',[idx,installed],()=>Array.from({length:installed},(_,i)=>{const a=node('div','','rack');a.style.height=(Math.min(8,3+(i%3)+idx)*12+10)+'px';for(let j=0;j<3+idx;j++)a.append(node('i'));return a;}));
+ if(!$('stats').children.length)for(const [id,label] of [['cash','Касса'],['gpu','TFLOPS'],['data','Данные'],['hype','Хайп'],['risk','Риск']]){const el=node('div','','stat'),val=node('b','','value');val.dataset.stat=id;el.append(val,node('small',label));$('stats').append(el);}
+ objectStat('cash',money(s.money));objectStat('gpu',d(v.compute));objectStat('data',d(getData(v))+' TB');objectStat('hype',n(s.hype));objectStat('risk',n(s.risk));$('stats').lastElementChild.classList.toggle('neg',s.risk>=65);
+ const warning=v.regulatorSecondsLeft;
+ $('riskWarning').hidden=warning===null;
+ txt('riskWarning',warning===null?'':'Риск 88 или выше: регулятор закроет студию через '+warning+' с, если риск не снизится. Проведи аудит или выбери решение, которое снизит риск.');
+ $('split').disabled=!r||!!v.event; if(document.activeElement!==$('split'))$('split').value=s.split;
+ txt('capacity',d(v.compute)+' TFLOPS');txt('trainer','Обучение · '+d(v.trainCompute));txt('server','Сервис · '+d(v.serveCompute));
+ const rel=v.reliability>1?v.reliability:(v.reliability??1)*100;
+ txt('pressure',lastError||(s.model?(s.products?.api||s.products?.chat ? (rel<96?'Доступность '+n(rel)+'%. Добавь мощности сервису или купи GPU.':'Доступность '+n(rel)+'%. Текущая модель обслуживает клиентов.'):'Открой подписки или API, чтобы модель приносила выручку.'):'Пока обслуживать некого. Отдай GPU обучению.'));
+ updateOptions(v);updateEvent(v);
+ const goals=formatGoals(v);
+ $('eraProgress').style.width=Math.round(100*(v.goal?.progress||0))+'%';
+ region('steps',goals,()=>goals.map(g=>node('li',(g.done||g.met||g.ok?'✓ ':'○ ')+(g.goal||g.title||g.label||g.text||g.name||'')+(g.detail?' · '+g.detail:''),g.done||g.met||g.ok?'done':'')));
+ const viewAct=v.actions||{};
+ const opts=(x,main=false)=>({main,wide:false,disabled:!r||!actionReady(x),tip:reason(x?.reason)});
+ const collecting=viewAct.collect;
+ region('stageActions',[r,collecting,viewAct.marketing],()=>{
+  const a=[btn('Собрать данные'+costLabel(collecting),'collect',{},opts(collecting,true))];
+  if(idx>0)a.push(btn('Устроить демо'+costLabel(viewAct.marketing),'marketing',{},opts(viewAct.marketing)));
+  const whyLine=collecting&&!actionReady(collecting)?node('p',reason(collecting.reason),'small muted'):null;
+  return whyLine?[...a,whyLine]:a;
+ });
+ const tm=s.training,ready=s.ready,models=v.models||[],active=(tm&&models.find(x=>x.id===tm.id))||(ready&&models.find(x=>x.id===ready.id));
+ const unlocked=models.filter(x=>x.stage<=s.stage&&x.stage>=(models.find(m=>m.id===s.model?.id)?.stage||1));
+ if(!chosen||lastStage!==s.stage||!unlocked.some(x=>x.id===chosen)){chosen=unlocked.at(-1)?.id||'';lastStage=s.stage;}
+ const model=active||unlocked.find(x=>x.id===chosen);
+ $('modelSelect').hidden=!!(tm||ready)||unlocked.length<=1;
+ region('modelSelect',unlocked.map(x=>x.id),()=>unlocked.map(x=>Object.assign(node('option',x.name),{value:x.id})));
+ select('modelSelect',chosen);$('modelSelect').disabled=!r||!!v.event;
+ const pc=ready?100:tm?Math.max(0,Math.min(100,100*tm.progress/(tm.required||1))):0;
+ const prod=s.model;txt('prod',prod?prod.name+' · LIVE':'НЕТ В ПРОДАКШНЕ');
+ txt('modelTitle',ready?ready.name+' · готова к проверке':tm?(active?.name||tm.id)+' · обучается':(model?.name||'Новый эксперимент'));
+ $('trainBar').style.width=pc+'%';$('researchMeter').setAttribute('aria-valuenow',Math.round(pc));
+ txt('trainingStatus',ready?'Бенчмарк '+n(ready.quality)+(ready.safe?' · проверка пройдена. ':' · можно провести аудит. ')+(prod?'Старая модель продолжает работать.':''):tm?d(pc)+'% · '+d(v.trainCompute)+' TFLOPS · '+(v.eta==null?'пауза обучения':'ещё '+Math.ceil(v.eta)+' с'):(model?.description||'Кандидатов на обучение пока нет.')+(model&&!actionReady(model)?' '+reason(model.reason):''));
+ region('trainingActions',[s.stage,tm?.id,ready?.id,ready?.safe,r,model?.id,model?.price,model?.available,model?.reason,viewAct.audit,viewAct.release,viewAct.finish,v.finalChoices],()=>{
+  if(!r)return [];
+  if(ready){
+   const actions=[];
+   if(actionReady(viewAct.audit)||!ready.safe)actions.push(btn('Проверить'+costLabel(viewAct.audit),'audit',{},opts(viewAct.audit)));
+   if(ready.id!=='epoch')actions.push(btn('Выпустить модель','release',{},opts(viewAct.release,true)));
+   else for(const x of v.finalChoices||[])actions.push(btn(x.name,'finish',{id:x.id},{main:x.id==='open',disabled:!actionReady(x),tip:reason(x.reason)||x.description}));
+   if(ready.id==='epoch'&&!actionReady(viewAct.finish))actions.push(node('p',reason(viewAct.finish?.reason),'small muted'));
+   actions.push(cancelCandidate());
+   return actions;
+  }
+  const audit=prod&&actionReady(viewAct.audit)?[btn('Аудит текущей модели'+costLabel(viewAct.audit),'audit',{},opts(viewAct.audit))]:[];
+  if(tm)return [...audit,cancelCandidate()];
+  if(!model)return audit;
+  const up=actionReady(model)?null:/TB/.test(model.reason)?shortcut('Открыть магазин данных','data'):/TFLOPS|кластер/.test(model.reason)?shortcut('Открыть магазин железа','hardware'):null;
+  return [btn('Начать обучение'+costLabel(model),'train',{id:model.id},opts(model,true)),...(up?[up]:[]),...audit];
+ });
+ txt('profit',(v.net>=0?'+':'')+rate(v.net));$('profit').classList.toggle('warn',v.net<0);
+ txt('subIncome',rate(v.chatRevenue));txt('apiIncome',rate(v.apiRevenue));
+ txt('subServed',n(s.customers?.chat)+' клиентов');txt('apiServed',n(s.customers?.api)+' клиентов');
+ txt('costs','Расходы '+rate(v.burn)+' · фиолетовая линия: выручка, зелёная: касса');
+ graph(v);
+ const rows=v.leaderboard||[];
+ region('leaders',rows,()=>rows.map((x,i)=>{const e=node('div','','leader'+(x.player?' our':''));e.append(node('span',i+1),node('span',x.name),node('b',d(x.score),'mono'));return e;}));
+ region('tabs',group,()=>Object.entries(groups).map(([id,name])=>{const e=node('button',name,'btn');e.setAttribute('aria-pressed',String(group===id));e.onclick=()=>{group=id;render();};return e;}));
+ const offers=group==='funding'?(v.funding||[]):(v.shop||[]).filter(x=>x.category===group);
+ region('shop',[group,r,offers,s.inventory],()=>offers.length?showUpgrades(offers):[node('p','Улучшения откроются по мере роста.','muted small')]);
+ const logs=(s.log||[]).slice(0,12);
+ region('log',logs,()=>logs.map(x=>{const e=node('li');e.append(node('time',time(x.t||0)),document.createTextNode(x.text));return e;}));
+}
+function presentEnd(){
+ if(running()||endShown)return;endShown=true;save();const success=s.status==='won',title=success?'Epoch Labs: новая эпоха':({bankruptcy:'Банкротство',regulator:'Студию закрыл регулятор',time_limit:'Время сессии вышло'}[s.ending]||'История студии закончилась');
+ const ending=s.endingResult||s.ending;
+ const endings={open:'Ты выпустил AGI открыто. Результаты стали доступны всему миру.',sale:'Ты передал AGI партнёрам по закрытому соглашению.',hold:'Ты остановил развёртывание и оставил исследование под контролем.',bankrupt:'Касса ушла в минус.',bankruptcy:'Касса исчерпана.',regulation:'Регулятор остановил студию из-за риска.',regulator:'Риск слишком долго держался на уровне 88 или выше. Деньги на счету не защищают от закрытия.',time_limit:'Достигнут лимит сессии: пять часов игрового времени.',shutdown:'Регулятор остановил студию из-за риска.'};
+ const outro=(endings[ending]||ending||'')+' Остаток в кассе: '+money(s.money)+'. Время: '+time(s.t)+'.';
+ dialog(title,outro,[['Посмотреть студию',()=>$('dialog').close(),true],['Новая компания',()=>restart()]]);
+}
+function restart(){s=E.newGame();paused=false;endShown=false;lastError='';pending=0;last=performance.now();sigs.clear();save();$('dialog').close();render();}
+$('eventJump').onclick=()=>{$('incident').focus();$('incident').scrollIntoView({block:'center'});};
+$('modelSelect').addEventListener('change',e=>{chosen=e.target.value;render();});
+$('split').addEventListener('input',e=>handle('split',{value:Number(e.target.value)}));
+$('pause').onclick=()=>{paused=!paused;last=performance.now();pending=0;render();};
+$('reset').onclick=()=>dialog('Начать заново?','Текущее сохранение заменится новым.',[['Начать с гаража',restart,true],['Отмена',()=>$('dialog').close()]]);
+window.addEventListener('pagehide',()=>{if(!fresh||s.t>0)save();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();last=performance.now();pending=0;});
+let frame=0;
+function loop(now){
+ const dt=Math.min(.5,Math.max(0,(now-last)/1000));last=now;
+ if(running()&&!paused&&!document.hidden&&!$('dialog').open){
+  pending+=dt;
+  if(pending>=.25){const old=s,t=Math.floor(pending*4)*.25;pending-=t;const z=E.tick(s,t);if(z.state)s=z.state;
+   if(s.t-lastSave>=10)save();
+   if(++frame%2===0||s.status!==old.status||z.events?.length)render();
+   if(s.status!==old.status)presentEnd();
+  }
+ }
+ requestAnimationFrame(loop);
+}
+render();if(!running())presentEnd();else if(fresh)dialog('Твоя компания начинается в гараже','Купи данные или собери свой набор, запусти обучение Spark. После первого релиза включи подписки и API. Дальше время идёт само, а решения остаются за тобой.',[['Запустить Epoch Labs',()=>{paused=false;save();$('dialog').close();render();},true]]);
+else presentEnd();
+requestAnimationFrame(loop);
+})();
+
+</script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#19382b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>HAYWIRE — Golden Fields · Babylon 3D</title>
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="preload" as="image" href="ui/workshop-background.webp">
+<link rel="preload" as="image" href="ui/tool-1.webp">
+<link rel="preload" as="image" href="ui/tool-2.webp">
+<link rel="preload" as="image" href="ui/tool-3.webp">
+<link rel="preload" as="image" href="ui/tool-4.webp">
+<link rel="preload" as="image" href="ui/tool-5.webp">
+<link rel="preload" as="image" href="ui/tool-6.webp">
+</head>
+<body>
+<main id="gameShell" aria-label="Haywire">
+  <div id="gameLayer">
+    <canvas id="scene" aria-label="Трёхмерная ферма" tabindex="0"></canvas>
+    <div class="hud">
+      <header>
+        <div class="logo" aria-label="HAYWIRE — THE BIG HEAP">
+          <span class="logoMark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M8 35 31 9M15 27c-7 0-11-5-11-10 6 0 11 4 11 10ZM20 21c-5-3-8-8-6-13 6 2 8 7 6 13ZM25 16c-3-5-3-10 1-13 4 4 4 8-1 13ZM17 28c5-7 12-7 16-5-4 6-10 8-16 5ZM23 20c4-7 10-8 15-6-3 6-9 8-15 6Z" stroke="#f5d67e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>HAYWIRE</b><small>GOLDEN FIELDS · V11</small></div>
+        </div>
+        <div id="objective" role="status"><span class="objectiveDot">◆</span><span id="objectiveText">Разбери кучу · найди иглу</span></div>
+        <nav class="utilities" aria-label="Настройки">
+          <button class="utility" id="guide" title="Управление" aria-label="Управление"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg></button>
+          <button class="utility" id="resetView" title="Подогнать экран и камеру" aria-label="Подогнать экран и камеру"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v2m0 6v2M7 12h2m6 0h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <button class="utility" id="sound" aria-label="Включить звук" title="Звук"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h4l5-4v14l-5-4H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="wave" d="M16 8a5 5 0 0 1 0 8m2-10a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="mute" d="m15 10 6 5m0-5-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button class="utility lang" id="lang" title="Language" aria-label="English">EN</button>
+        </nav>
+      </header>
+      <section class="score" aria-label="Прогресс">
+        <div class="stat heapStat">
+          <div class="statLabel"><span id="lRemaining">СЕНО · ОСТАЛОСЬ</span><span id="cleared">0%</span></div>
+          <div class="numberLine"><strong id="remain">5 000 000</strong><span class="statUnit" id="hayUnit">соломинок</span></div>
+          <div class="bar" role="progressbar" aria-label="Собрано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+        </div>
+        <div class="stat cash">
+          <div class="statLabel"><span class="coinIcon" aria-hidden="true">✦</span><span id="lCash">МОНЕТЫ</span></div>
+          <strong id="money">0</strong><small id="income">+0 / сек</small>
+        </div>
+      </section>
+      <div id="reticle"><i></i><i></i><i></i><i></i><span></span></div>
+      <div id="target" aria-live="off"></div><div id="signal" hidden></div>
+      <div id="gain" aria-hidden="true"></div>
+      <div id="rendererBadge" role="status" data-status="loading">3D · ЗАГРУЗКА</div>
+      <section id="rendererNotice" hidden aria-live="polite"><b>Babylon 3D недоступен</b><span>В этом браузере нет WebGL. Сейчас включена предыдущая версия для совместимости. Для новой графики открой игру в Safari или Chrome с WebGL.</span><button id="dismissRendererNotice">Понятно</button></section>
+      <div id="toast" aria-live="polite"></div>
+      <div id="toolVisual" aria-hidden="true"></div>
+      <div id="joystick" aria-label="Джойстик движения"><i></i><b></b><small id="moveLabel">Движение</small></div>
+      <div class="controls">
+        <button id="shop" class="workshop"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-6 9 6v10H3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h8v7M2 10h20M10 8h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span><b id="shopLabel">Мастерская</b><small id="shopHint">Прокачка · Tab</small></span><span id="shopBadge" hidden>!</span></button>
+        <div class="equip"><span class="equipIcon" id="equipMini">✦</span><div><small id="lEquip">В РУКАХ</small><b id="selected">Руки</b><small id="speed">55 / сек</small></div></div>
+        <button id="jump" class="jumpBtn" title="Прыжок · Space" aria-label="Прыжок"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20V4m-6 6 6-6 6 6M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="jumpLabel">Прыжок</small></button>
+        <button class="primary" id="collect"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13V8.5a1.5 1.5 0 0 1 3 0V12 5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5.5a1.5 1.5 0 0 1 3 0V14l1-1a2 2 0 0 1 3 2l-4 5H9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b id="collectLabel">Собирать</b><small id="collectHint">Удерживай</small></span></button>
+      </div>
+      <div class="footer" id="hint">WASD — ходить · мышь / свайп — смотреть · пробел — прыгать · удерживай ЛКМ</div>
+    </div>
+  </div>
+  <div id="modalShade" hidden></div>
+  <dialog id="dialog" aria-labelledby="modalTitle" aria-modal="true">
+    <div class="dialogTop"><div class="dialogKicker" id="modalKicker">HAYWIRE · ФЕРМА</div><div id="modalCoins" class="modalCoins" hidden><strong id="workshopMoney">0</strong><span class="coinIcon" aria-hidden="true">✦</span></div><button id="modalX" class="modalX" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div id="modal"></div>
+    <div class="dialogBottom"><button id="close">Закрыть</button></div>
+  </dialog>
+</main>
+<script src="engine.js?v=10"></script>
+<script src="models.js?v=8"></script><script src="gpu.js?v=8"></script><script src="cpu.js?v=8"></script><script src="render.js?v=10"></script>
+<script src="world-babylon.js?v=10"></script><script src="heap-babylon.js?v=10"></script><script src="helpers-babylon.js?v=10"></script><script src="tools-babylon.js?v=10"></script><script src="renderer-babylon.js?v=11"></script>
+<script src="sound.js?v=10"></script><script src="boot-babylon.js?v=11"></script>
+</body>
+</html>

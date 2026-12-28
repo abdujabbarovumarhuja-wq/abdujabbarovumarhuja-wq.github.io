@@ -1,0 +1,32 @@
+HAYWIRE authored farm environment.
+World geometry, sky-independent props, placement, macro map and texture blend: original authored assets.
+Existing generated concept-derived texture atlas used for art-directed color, stone, leaves, straw.
+Poly Haven CC0 scans sampled for texture detail and normal relief.
+Official CC0 terms: https://polyhaven.com/license
+The downloaded CC0 maps were transformed (tint, resizing, composition). Runtime never contacts Poly Haven.
+Ground blends grass_ground and farm_soil, though color comes chiefly from concept atlas.
+
+{
+  "grass_ground": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg"
+  },
+  "farm_soil": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_nor_gl_1k.jpg"
+  },
+  "wood_planks": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_nor_gl_1k.jpg"
+  },
+  "plastered_wall_02": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_nor_gl_1k.jpg"
+  },
+  "clay_roof_tiles_02": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg"
+  }
+}
+
+V10 texture refinement: deterministic original weathered red paint, exposed wood grain, mineral plaster and clay variation, stone/soil grain, periodic leaf-shaped canopy brushwork; derived from these already local CC0 and original v9 maps. No additional external sources.

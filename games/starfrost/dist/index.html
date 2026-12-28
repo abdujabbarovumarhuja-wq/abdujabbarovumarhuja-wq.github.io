@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101921">
+<title>STARFROST — Solar Contact</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+<canvas id="world" aria-label="Трёхмерная поверхность звезды" tabindex="0"></canvas>
+<div id="film" aria-hidden="true"></div><div id="danger" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M24 3v42M3 24h42M9 9l30 30M39 9 9 39" fill="none" stroke="#b8f4ff" stroke-width="1.5"/><circle cx="24" cy="24" r="12" fill="#112330" stroke="#83e8fc"/><circle cx="24" cy="24" r="6" fill="#c8fbff"/><path d="M4 36c10-12 30-12 40 0" fill="none" stroke="#ffac64" stroke-width="2"/></svg><div><b>STAR<span>FROST</span></b><small>SOLAR CONTACT</small><span class="compat-badge" id="compatBadge" hidden>ГРАФИКА: СОВМЕСТИМОСТЬ</span></div></div>
+  <div class="mission"><span class="overline" id="sectorCode">SOLAR SURFACE</span><strong id="sectorName">Солнце</strong><div class="mission-progress"><i id="starBar"></i></div><span id="starProgress">0% <i>·</i> охлаждение звезды</span></div>
+  <div class="top-right"><div class="credits"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12Z" stroke="#f8c58a" stroke-width="1.7" fill="none"/><path d="m12 7 5 5-5 5-5-5Z" fill="#f8c58a"/></svg><div><small data-i="credits">КРЕДИТЫ</small><b id="credits">0</b></div></div><button class="icon" id="mapBtn" title="Карта" aria-label="Карта"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></svg></button><button id="pauseBtn" class="icon" aria-label="Пауза" title="Пауза"><svg viewBox="0 0 24 24"><path d="M9 4v16M15 4v16" stroke-width="3"/></svg></button></div>
+</header>
+<section class="field-mission hud-panel">
+  <span class="overline"><span class="live-dot"></span><span data-i="field">ПОЛЕВАЯ ЗАДАЧА</span></span>
+  <strong id="objectiveTitle">Погаси поверхность</strong>
+  <p id="objectiveText">Бросай воду на любую точку поверхности.</p>
+  <div class="field-bar"><i id="fieldBar"></i></div><div class="field-detail"><span id="fieldProgress">0% охладилось</span><span id="fieldPct">0%</span></div><div class="upgrade-next" id="nextUpgrade" hidden><span id="nextUpgradeName"></span><b id="nextUpgradeCost"></b><div class="next-upgrade-bar"><i id="nextUpgradeBar"></i></div></div>
+</section>
+<aside class="status-stack" aria-label="Состояние скафандра">
+ <div class="meter water"><svg viewBox="0 0 24 24"><path d="M12 2c-3 5-8 9-8 14a8 8 0 0 0 16 0c0-5-5-9-8-14ZM8 17a4 4 0 0 0 4 3"/></svg><div><div class="meter-row"><span data-i="coolant">ВОДА</span><b id="waterVal">100/100</b></div><div class="meter-bar"><i id="waterBar"></i></div></div></div>
+ <div class="meter heat"><svg viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 8v9"/></svg><div><div class="meter-row"><span data-i="heat">НАГРЕВ</span><b id="heatVal">0%</b></div><div class="meter-bar"><i id="heatBar"></i></div></div></div>
+ <div class="meter shield"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v7c0 4 5 8 9 10 4-2 9-6 9-10V6Z"/></svg><div><div class="meter-row"><span data-i="elapsed">ЭКСПЕДИЦИЯ</span><b id="timeVal">00:00</b></div><div class="meter-row sub"><span id="automationTxt">Автоматизация: —</span></div></div></div>
+</aside>
+<div class="compass" id="compass" aria-hidden="true"><div id="compassTicks"><span>W</span><i></i><span>NW</span><i></i><b>N</b><i></i><span>NE</span><i></i><span>E</span></div><div id="compassGoal"></div></div>
+<div class="aim-wrap" aria-hidden="true"><div id="reticle" class="reticle"><i></i><i></i><i></i><i></i><b></b></div><div id="hitMarker"></div></div>
+<div id="target" class="target"><span class="target-name" id="targetName">ПОВЕРХНОСТЬ ЗВЕЗДЫ</span><div id="targetTrack" class="target-track"><i id="targetBar"></i></div><span id="targetInfo">Наведись на поверхность</span></div>
+<div class="reward-feed" id="feed" aria-live="polite"></div><div id="centerNotice" class="center-notice" role="status" hidden></div>
+<div id="interaction" class="interaction" hidden><kbd>E</kbd><span id="interactionText">База</span></div>
+<div class="bottom-left"><div id="currentTool" class="tool-panel"><div class="tool-icon" id="toolIcon"></div><div class="tool-id"><span class="overline" id="toolRank">MK. I · HANDHELD</span><strong id="toolName">Ведро воды</strong><small id="toolStats">5 м · 1 ед. воды</small></div><div class="tool-ammo"><b id="toolAmmo">100</b><small data-i="units">ЕД.</small></div></div><div class="hotbar" id="hotbar"></div></div>
+<div class="bottom-center"><div class="desktophint" id="desktopHint"><kbd>WASD</kbd><span data-i="move">Ходьба</span><kbd>LMB</kbd><span data-i="cool">Тушить</span><kbd>R</kbd><span data-i="refill">Заправка</span><kbd>U</kbd><span data-i="shop">Магазин</span></div></div>
+<div class="bottom-right"><button id="refillBtn" class="command"><kbd>R</kbd><span data-i="refill">Заправка</span></button><button id="shopBtn" class="command main"><kbd>U</kbd><span data-i="shop">Мастерская</span><i></i></button></div>
+<div class="mobile-controls" id="mobileControls" aria-label="Сенсорное управление"><div id="joystick" class="joystick"><div class="stick" id="stick"></div><span>MOVE</span></div><div class="mobile-actions"><button id="mobileJump" class="round" aria-label="Прыжок">↑</button><button id="mobileUse" class="round use" aria-label="Тушить"><svg viewBox="0 0 24 24"><path d="M12 2c-3 5-8 9-8 14a8 8 0 0 0 16 0c0-5-5-9-8-14Z"/></svg></button></div></div>
+<div class="overlay" id="overlay" hidden><section id="panel" class="panel" role="dialog" aria-modal="true" aria-label="Меню"></section></div>
+<div id="loading" class="loading"><div class="load-symbol"></div><strong>STAR<span>FROST</span></strong><span id="loadStatus">Калибровка термоскафандра…</span><div class="loading-line"><i></i></div></div>
+</main>
+<script type="module" src="main-v5.js"></script></body></html>

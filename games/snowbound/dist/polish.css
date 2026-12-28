@@ -1,0 +1,14 @@
+:root{--panel:rgba(8,24,37,.79);--stroke:rgba(144,206,227,.27);--accent:#80e4de;color-scheme:dark}
+body{background:#091d2b} #world{outline:0;cursor:grab;touch-action:none}#world:active{cursor:grabbing}
+header{background:linear-gradient(#071924eb,#081c2e99);border-bottom:1px solid #a3d6ea31;box-shadow:0 9px 40px #0416274d}
+.brand strong{letter-spacing:.145em;font-size:20px;font-weight:850}.brand em{font-style:normal;color:#9affdf}.brand small{letter-spacing:.23em}
+.mission{background:linear-gradient(140deg,#0c2b3aee,#101d35b5);border:1px solid var(--stroke);box-shadow:0 8px 28px #04162770;backdrop-filter:blur(8px)}
+.mission b{color:#86e4dd;letter-spacing:.17em}.stat .num{font-variant-numeric:tabular-nums}.bottom{filter:drop-shadow(0 8px 15px #03152455)}
+.toolinfo{border:1px solid #71b8c875!important}.dig{background:linear-gradient(130deg,#57debd,#9be6f8)!important;color:#073039!important;box-shadow:0 7px 26px #42cabe44}
+.modebadge{position:fixed;right:20px;top:93px;font-size:10px;font-weight:800;letter-spacing:.15em;padding:7px 10px;background:#09202dbe;border:1px solid #88cad46b;border-radius:8px;color:#a3e7dc;pointer-events:none;z-index:2}
+.aim{position:fixed;left:50%;top:50%;width:18px;height:18px;border:1px solid #ddf8fa99;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.aim::after{content:"";position:absolute;background:#d7f4fc;border-radius:50%;width:4px;height:4px;left:6px;top:6px}
+.overlay .card{background:linear-gradient(135deg,#0e3040f0,#0a1829f2);border:1px solid #a0dfeb55;box-shadow:0 24px 100px #020d1aa3;padding:clamp(22px,4vw,42px)}.card .three{color:#80ebdc}.card h1{text-shadow:0 6px 28px #72e6e644}
+.worldtip{background:#112b40bb;border:1px solid #acdae938;backdrop-filter:blur(6px)}
+@media(max-width:760px){.modebadge{right:9px;top:114px;font-size:9px;opacity:.85}.brand strong{font-size:15px}.brand small{font-size:8px}.mission{max-width:180px}.worldtip{display:none}}
+@media(max-height:510px) and (orientation:landscape){.modebadge{top:70px}.mission{max-width:180px;font-size:11px}}

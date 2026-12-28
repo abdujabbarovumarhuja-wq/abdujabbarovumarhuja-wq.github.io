@@ -24,6 +24,6 @@ A collection of playable browser games developed with an AI-assisted workflow: o
 - Mechanics, progression, responsive controls, iterative visual polish and regression checks.
 - AI-assisted development, with explicit attention to gameplay testing and third-party asset permissions.
 
-Source snapshots are being added to the [games directory](games/) only after release-version and asset checks. The hosted links above remain the authoritative playable versions. Third-party libraries and assets keep their original licenses and attribution; e.g. the STARFROST solar photosphere is credited to NSO/AURA/NSF ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [original image source](https://nso.edu/press-release/inouye-solar-telescope-first-light/)).
+The [games directory](games/) includes eight checked game-code snapshots, plus the Snowball Express release record. Six contain their complete checked browser runtime; HAYWIRE and STARFROST contain source code and credits but omit large vendor/texture assets. The hosted links above remain the authoritative playable versions. Third-party libraries and assets keep their original licenses and attribution; e.g. the STARFROST solar photosphere is credited to NSO/AURA/NSF ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [original image source](https://nso.edu/press-release/inouye-solar-telescope-first-light/)).
 
 [Student homepage](https://abdujabbarovumarhuja-wq.github.io/) · [itch.io profile](https://chenkik.itch.io/)

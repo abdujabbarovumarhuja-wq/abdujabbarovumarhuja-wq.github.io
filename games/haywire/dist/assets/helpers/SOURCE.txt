@@ -1,0 +1,9 @@
+HAYWIRE helper assets — original procedural material maps.
+The fur, leather, steel, brass and painted-metal tiles are extracted from the
+project's existing original model-albedo.webp and model-surface.webp atlas.
+The surface atlas's normal XY channels are expanded to tangent XYZ normal
+maps, and AO/roughness plus a material-specific metallic channel are packed
+as ORM maps. The unique goat coat is an original axial UV pattern with a
+deterministic synthetic fur-strand variation, cream/tan markings.
+All geometry is authored in helpers-babylon.js. No external model or texture
+download and no paid assets; runtime uses only the packaged files.

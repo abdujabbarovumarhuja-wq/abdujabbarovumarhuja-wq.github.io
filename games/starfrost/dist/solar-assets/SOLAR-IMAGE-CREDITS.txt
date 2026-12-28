@@ -1,0 +1,27 @@
+STARFROST V5 — Solar surface art credits
+
+Published source image: “NSF’s Inouye Solar Telescope First Light” (2020 image; NOIRLab publication / Wikimedia copy).
+Credit: NSO/NSF/AURA (also credited by NSO as NSO/AURA/NSF).
+Licensed Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Official release and license confirmation: https://nso.edu/press-release/inouye-solar-telescope-first-light/
+NOIRLab image page: https://noirlab.edu/public/images/NSO-DKIST-firstlight-full/
+Wikimedia image and license metadata: https://commons.wikimedia.org/wiki/File:NSF%E2%80%99s_Inouye_Solar_Telescope_First_Light_(NSO-DKIST-firstlight-full).jpg
+Downloaded public 3840px derivative: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/NSF%E2%80%99s_Inouye_Solar_Telescope_First_Light_%28NSO-DKIST-firstlight-full%29.jpg/3840px-NSF%E2%80%99s_Inouye_Solar_Telescope_First_Light_%28NSO-DKIST-firstlight-full%29.jpg
+Downloaded file SHA-256: 3ab70da9938b1f439936c4eb1ad16309952e45704069997010ac72a9b18783c4
+
+Adaptation: cropped and normalized, periodic boundary processing, nonlinear
+3D triplanar spherical resampling and blending, custom amber-white grading,
+fictional active-region and magnetic-filament shading, synthetic cool-phase
+color variation and low-relief bump extraction by STARFROST. All three V5
+maps are artistic adaptations of this published image and CC BY 4.0. The
+image is a public outreach image; no proprietary science-verification
+data or raw telescope measurements were accessed.
+These maps are not scientifically calibrated or a reconstruction of a
+particular solar epoch. No endorsement by NOIRLab, NSO, NSF or AURA is implied.
+
+Additional V5 micro-detail: sun-detail-v5.png — neutral-luminance crop from
+the credited V5 albedo adaptation, high-pass normalization, edge crossfade
+for seamless periodic use as physically scaled fine surface contrast and bump.
+Same NSO/NSF/AURA CC BY 4.0 attribution/license.

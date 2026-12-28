@@ -1,0 +1,612 @@
+{
+  "source": "material-atlas.jpg",
+  "sourceSha256": "ccd8bd364546c9bd0ec33b0f01b7ef3af0f7967afcfae4fbdcd1cd3cf98fd9c6",
+  "tileSize": 512,
+  "grid": [
+    4,
+    3
+  ],
+  "albedo": "materials-albedo.webp",
+  "albedoColorSpace": "sRGB",
+  "surface": "materials-surface.webp",
+  "surfaceColorSpace": "linear; no gamma correction",
+  "surfaceChannels": {
+    "R": "Tangent X encoded UNORM, x=2R−1",
+    "G": "Tangent Y encoded UNORM, image row +Y, y=2G−1",
+    "B": "Ambient occlusion, 1 is unoccluded",
+    "A": "Perceptual roughness"
+  },
+  "normalZ": "sqrt(max(0,1-dot(xy,xy)))",
+  "metallic": 0,
+  "tileIndex": "x=(index % 4)*512, y=floor(index / 4)*512; index 11 reserved",
+  "recommendedFilter": "Repeat per extracted tile or texture-array slice with trilinear mipmaps; do not repeat packed sheet",
+  "sizeBytes": {
+    "materials-albedo.webp": 3018316,
+    "materials-surface.webp": 3337142
+  },
+  "materials": [
+    {
+      "id": "straw-compressed",
+      "index": 0,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "xy": [
+        0,
+        0
+      ],
+      "repeatMeters": 0.86,
+      "meanSrgb": [
+        206.95,
+        169.59,
+        92.92
+      ],
+      "minAO": 200,
+      "alphaMinMax": [
+        164,
+        240
+      ],
+      "meanXY": 0.2386,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.006,
+          "interior_q75": 25.208,
+          "transition_peak": 21.165,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.004,
+          "interior_q75": 9.333,
+          "transition_peak": 8.78,
+          "ratio": 0.0
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 12.664,
+          "transition_peak": 10.134,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 5.007,
+          "transition_peak": 4.746,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "straw-loose",
+      "index": 1,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "xy": [
+        512,
+        0
+      ],
+      "repeatMeters": 1.25,
+      "meanSrgb": [
+        202.49,
+        166.97,
+        95.88
+      ],
+      "minAO": 212,
+      "alphaMinMax": [
+        184,
+        252
+      ],
+      "meanXY": 0.2359,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.002,
+          "interior_q75": 19.68,
+          "transition_peak": 14.272,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.001,
+          "interior_q75": 19.704,
+          "transition_peak": 15.63,
+          "ratio": 0.0
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 9.622,
+          "transition_peak": 7.565,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 9.615,
+          "transition_peak": 7.988,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "grass",
+      "index": 2,
+      "sourceCell": [
+        2,
+        0
+      ],
+      "xy": [
+        1024,
+        0
+      ],
+      "repeatMeters": 2.6,
+      "meanSrgb": [
+        117.38,
+        135.47,
+        72.3
+      ],
+      "minAO": 180,
+      "alphaMinMax": [
+        188,
+        252
+      ],
+      "meanXY": 0.2468,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.006,
+          "interior_q75": 11.042,
+          "transition_peak": 10.177,
+          "ratio": 0.001
+        },
+        {
+          "edge_mae": 0.005,
+          "interior_q75": 10.642,
+          "transition_peak": 8.421,
+          "ratio": 0.0
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 9.196,
+          "transition_peak": 8.029,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 9.2,
+          "transition_peak": 7.57,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "index": 3,
+      "sourceCell": [
+        0,
+        1
+      ],
+      "xy": [
+        1536,
+        0
+      ],
+      "repeatMeters": 3.25,
+      "meanSrgb": [
+        176.56,
+        144.64,
+        96.73
+      ],
+      "minAO": 216,
+      "alphaMinMax": [
+        180,
+        252
+      ],
+      "meanXY": 0.1001,
+      "maxXY": 0.5827,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.005,
+          "interior_q75": 4.99,
+          "transition_peak": 4.038,
+          "ratio": 0.001
+        },
+        {
+          "edge_mae": 0.006,
+          "interior_q75": 4.967,
+          "transition_peak": 3.481,
+          "ratio": 0.001
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 3.606,
+          "transition_peak": 2.945,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 3.622,
+          "transition_peak": 2.54,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "spruce",
+      "index": 4,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "xy": [
+        0,
+        512
+      ],
+      "repeatMeters": 1.4,
+      "meanSrgb": [
+        158.35,
+        117.87,
+        81.27
+      ],
+      "minAO": 188,
+      "alphaMinMax": [
+        152,
+        224
+      ],
+      "meanXY": 0.1298,
+      "maxXY": 0.5827,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.745,
+          "interior_q75": 1.364,
+          "transition_peak": 1.107,
+          "ratio": 0.527
+        },
+        {
+          "edge_mae": 1.042,
+          "interior_q75": 5.046,
+          "transition_peak": 3.141,
+          "ratio": 0.204
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 1.085,
+          "interior_q75": 1.624,
+          "transition_peak": 1.298,
+          "ratio": 0.648
+        },
+        {
+          "edge_mae": 2.13,
+          "interior_q75": 5.359,
+          "transition_peak": 3.362,
+          "ratio": 0.394
+        }
+      ]
+    },
+    {
+      "id": "terracotta",
+      "index": 5,
+      "sourceCell": [
+        2,
+        1
+      ],
+      "xy": [
+        512,
+        512
+      ],
+      "repeatMeters": 2.2,
+      "meanSrgb": [
+        164.89,
+        95.99,
+        66.0
+      ],
+      "minAO": 192,
+      "alphaMinMax": [
+        144,
+        228
+      ],
+      "meanXY": 0.2026,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.004,
+          "interior_q75": 5.343,
+          "transition_peak": 1.572,
+          "ratio": 0.001
+        },
+        {
+          "edge_mae": 0.015,
+          "interior_q75": 4.395,
+          "transition_peak": 6.045,
+          "ratio": 0.003
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 6.763,
+          "transition_peak": 2.272,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 5.541,
+          "transition_peak": 7.184,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "index": 6,
+      "sourceCell": [
+        0,
+        2
+      ],
+      "xy": [
+        1024,
+        512
+      ],
+      "repeatMeters": 2.3,
+      "meanSrgb": [
+        151.64,
+        143.66,
+        119.75
+      ],
+      "minAO": 176,
+      "alphaMinMax": [
+        188,
+        252
+      ],
+      "meanXY": 0.2019,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.006,
+          "interior_q75": 8.736,
+          "transition_peak": 4.63,
+          "ratio": 0.001
+        },
+        {
+          "edge_mae": 0.007,
+          "interior_q75": 6.794,
+          "transition_peak": 5.898,
+          "ratio": 0.001
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 5.906,
+          "transition_peak": 3.274,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 4.929,
+          "transition_peak": 3.673,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "canopy",
+      "index": 7,
+      "sourceCell": [
+        1,
+        2
+      ],
+      "xy": [
+        1536,
+        512
+      ],
+      "repeatMeters": 2.4,
+      "meanSrgb": [
+        89.42,
+        111.7,
+        57.37
+      ],
+      "minAO": 184,
+      "alphaMinMax": [
+        168,
+        240
+      ],
+      "meanXY": 0.2485,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.008,
+          "interior_q75": 8.706,
+          "transition_peak": 7.387,
+          "ratio": 0.001
+        },
+        {
+          "edge_mae": 0.008,
+          "interior_q75": 8.761,
+          "transition_peak": 7.476,
+          "ratio": 0.001
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 7.164,
+          "transition_peak": 5.931,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 7.224,
+          "transition_peak": 6.166,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "plaster",
+      "index": 8,
+      "sourceCell": [
+        2,
+        2
+      ],
+      "xy": [
+        0,
+        1024
+      ],
+      "repeatMeters": 2.3,
+      "meanSrgb": [
+        219.87,
+        201.86,
+        163.89
+      ],
+      "minAO": 224,
+      "alphaMinMax": [
+        200,
+        252
+      ],
+      "meanXY": 0.0836,
+      "maxXY": 0.5606,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.006,
+          "interior_q75": 3.253,
+          "transition_peak": 3.121,
+          "ratio": 0.002
+        },
+        {
+          "edge_mae": 0.005,
+          "interior_q75": 3.009,
+          "transition_peak": 2.437,
+          "ratio": 0.002
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 3.086,
+          "transition_peak": 2.816,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 2.904,
+          "transition_peak": 2.604,
+          "ratio": 0.0
+        }
+      ]
+    },
+    {
+      "id": "red-barn",
+      "index": 9,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "xy": [
+        512,
+        1024
+      ],
+      "repeatMeters": 1.45,
+      "meanSrgb": [
+        154.98,
+        87.75,
+        61.12
+      ],
+      "minAO": 188,
+      "alphaMinMax": [
+        164,
+        232
+      ],
+      "meanXY": 0.1167,
+      "maxXY": 0.5789,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.577,
+          "interior_q75": 1.137,
+          "transition_peak": 0.896,
+          "ratio": 0.487
+        },
+        {
+          "edge_mae": 1.337,
+          "interior_q75": 3.575,
+          "transition_peak": 2.01,
+          "ratio": 0.369
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 1.101,
+          "interior_q75": 1.538,
+          "transition_peak": 1.249,
+          "ratio": 0.693
+        },
+        {
+          "edge_mae": 2.101,
+          "interior_q75": 4.479,
+          "transition_peak": 2.751,
+          "ratio": 0.464
+        }
+      ]
+    },
+    {
+      "id": "bale",
+      "index": 10,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "xy": [
+        1024,
+        1024
+      ],
+      "repeatMeters": 1.55,
+      "meanSrgb": [
+        206.98,
+        166.01,
+        86.85
+      ],
+      "minAO": 196,
+      "alphaMinMax": [
+        168,
+        248
+      ],
+      "meanXY": 0.2396,
+      "maxXY": 0.584,
+      "seamAlbedo": [
+        {
+          "edge_mae": 0.003,
+          "interior_q75": 25.127,
+          "transition_peak": 20.663,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.003,
+          "interior_q75": 9.524,
+          "transition_peak": 8.374,
+          "ratio": 0.0
+        }
+      ],
+      "seamSurface": [
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 12.669,
+          "transition_peak": 10.607,
+          "ratio": 0.0
+        },
+        {
+          "edge_mae": 0.0,
+          "interior_q75": 5.208,
+          "transition_peak": 4.686,
+          "ratio": 0.0
+        }
+      ]
+    }
+  ]
+}
